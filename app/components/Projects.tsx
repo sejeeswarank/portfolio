@@ -56,11 +56,18 @@ export default function Projects() {
                 </a>
               )}
               
-              {'downloadUrl' in featured && (featured as any).downloadUrl && (
-                <a href={(featured as any).downloadUrl} target="_blank" rel="noopener noreferrer" className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2">
-                  <Icon name="download" size={15} /> Download
+              {featured.downloads?.map(d => (
+                <a
+                  key={d.platform}
+                  href={d.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={d.title}
+                  className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2"
+                >
+                  <Icon name={d.platform} size={15} /> {d.label}
                 </a>
-              )}
+              ))}
               <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2">
                 <Icon name="github" size={15} /> GitHub
               </a>
@@ -99,17 +106,26 @@ export default function Projects() {
               <div className="hover-bar absolute top-0 left-0 right-0 h-0.5 bg-[#1B4FD8]" />
               <div className="flex items-start justify-between mb-7">
                 <ProjectLogo logo={p.logo} name={p.name} size={60} logoBg={p.logoBg} />
-                <div className="flex gap-2.5">
+                <div className="flex gap-2">
                   {p.liveUrl && (
                     <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" title="Live Demo" className="w-10 h-10 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200">
                       <Icon name="externalLink" size={16} />
                     </a>
                   )}
-                  {'downloadUrl' in p && p.downloadUrl && (
-                    <a href={p.downloadUrl} target="_blank" rel="noopener noreferrer" title="Download" className="w-10 h-10 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200">
-                      <Icon name="download" size={17} />
+                  {p.downloads?.map(d => (
+                    <a
+                      key={d.platform}
+                      href={d.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={d.title}
+                      aria-label={d.title}
+                      className="h-10 px-2.5 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center gap-1.5 text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200"
+                    >
+                      <Icon name={d.platform} size={15} />
+                      <span className="text-[11px] font-semibold tracking-wide">{d.label}</span>
                     </a>
-                  )}
+                  ))}
                   <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" title="GitHub Repository" className="w-10 h-10 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200">
                     <Icon name="github" size={17} />
                   </a>

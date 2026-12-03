@@ -1,4 +1,28 @@
-export const projects = [
+export type ProjectDownload = {
+  platform: 'windows' | 'android'
+  label: string
+  title: string
+  url: string
+}
+
+export type Project = {
+  id: string
+  name: string
+  logo: string
+  logoBg?: string
+  featured: boolean
+  tagline: string
+  desc: string
+  tags: string[]
+  liveUrl?: string | null
+  downloads?: ProjectDownload[]
+  githubUrl: string
+  metrics?: string[]
+  status?: string
+  pipeline?: { icon: string; label: string; sub: string }[]
+}
+
+export const projects: Project[] = [
   {
     id: 'agrichain',
     name: 'AgriChain',
@@ -26,7 +50,20 @@ export const projects = [
     tagline: 'Bank Statement Ledger System',
     desc: 'Auto-detects the Indian bank and converts raw PDF, CSV, and Excel transaction data into structured financial ledgers through a 10-phase normalization pipeline. Fernet-encrypted passwords, and works fully offline.',
     tags: ['Python', 'Flask', 'SQLite', 'pandas', 'pdfplumber', 'Fernet', 'Chart.js'],
-    downloadUrl: 'https://github.com/sejeeswarank/KCTracker/releases/download/v2.0.0/KCTracker.Setup.exe',
+    downloads: [
+      {
+        platform: 'windows',
+        label: 'Win',
+        title: 'Download for Windows (.exe)',
+        url: 'https://github.com/sejeeswarank/KCTracker/releases/download/v2.0.0/KCTracker.Setup.exe',
+      },
+      {
+        platform: 'android',
+        label: 'APK',
+        title: 'Download for Android (.apk)',
+        url: 'https://github.com/sejeeswarank/KCTracker-Andriod/releases/download/v1.0.0/KC.Tracker.apk',
+      },
+    ],
     githubUrl: 'https://github.com/sejeeswarank/KCTracker',
   },
   {

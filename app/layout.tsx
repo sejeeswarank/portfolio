@@ -12,7 +12,7 @@ const dmSerif = DM_Serif_Display({
 
 export const metadata: Metadata = {
   title: 'Sejeeswaran K',
-  description: 'Pre-Final year B.E. CSE (Blockchain Technology) student. I build real world systems combining Blockchain, AI/ML, and Cloud Security.',
+  description: 'Final year B.E. CSE (Blockchain Technology) student. I build real world systems combining Blockchain, AI/ML, and Cloud Security.',
   keywords: ['Blockchain Developer', 'AI/ML Builder', 'SDE', 'Solidity', 'Python', 'React'],
   authors: [{ name: 'Sejeeswaran K' }],
   openGraph: {
