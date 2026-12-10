@@ -9,6 +9,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: 'https://sejeeswarank.me/sitemap.xml',
-    host: 'https://sejeeswarank.me',
   }
 }
