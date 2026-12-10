@@ -6,6 +6,7 @@
 
 ## Completed Tasks
 
+- **TASK-DOC-013**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) reflecting the restored homepage `<title>` (`Sejeeswaran K | AI & Software Development Engineer`) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-012**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the Navbar `/` logo link and hash-free homepage smooth scrolling — **VERIFIED** (2026-12-10).
 - **TASK-DOC-011**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage project card medium sizing and metric pill removal — **VERIFIED** (2026-12-10).
 - **TASK-DOC-010**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) reflecting the homepage `<title>` update (`Sejeeswaran K`) — **VERIFIED** (2026-12-10).

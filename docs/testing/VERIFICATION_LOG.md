@@ -1,5 +1,12 @@
 # Verification Log
 
+## 2026-12-10 — Homepage Browser Tab `<title>` Restored (`Sejeeswaran K | AI & Software Development Engineer`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static HTML Inspection** (`index.html`): Verified `<title>Sejeeswaran K | AI &amp; Software Development Engineer</title>`, `og:title`, `twitter:title`, and JSON-LD `jobTitle`.
+
 ## 2026-12-10 — Navbar Logo `/` & Hash-Free Homepage Smooth Scroll
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

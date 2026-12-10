@@ -14,7 +14,7 @@ const dmSerif = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL('https://sejeeswarank.me'),
   title: {
-    default: 'Sejeeswaran K',
+    default: 'Sejeeswaran K | AI & Software Development Engineer',
     template: '%s | Sejeeswaran K',
   },
   description:
