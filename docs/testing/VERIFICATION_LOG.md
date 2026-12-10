@@ -1,5 +1,13 @@
 # Verification Log
 
+## 2026-12-10 — Portfolio `Person` JSON-LD Audit & Schema.org Validation (`TASK-010`, Commit `66fe258`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static & Live HTML JSON-LD Check (`verify_jsonld.py`, `verify_html_seo.py`, `inspect_live.py`)**: Verified `1` top-level `ProfilePage` -> nested `Person` on `/` (and `0` duplicate `Person`/`ProfilePage` blocks), `name: "Sejeeswaran K"`, `jobTitle: "AI & Software Development Engineer"`, plain `email: "sejeeswaran@gmail.com"`, `sameAs: ["https://github.com/sejeeswarank", "https://www.linkedin.com/in/sejeeswarank"]`, updated `description` naming Sathyabama Institute of Science and Technology and graduating in 2027, and `14` verified `knowsAbout` entries; confirmed `HTTP 200` across all 7 live production routes after deploying `66fe258`.
+- **Schema.org Validator (`https://validator.schema.org/` inspecting live `https://sejeeswarank.me/`)**: **PASSED** (`All (1)` -> `ProfilePage` with nested `Person` and `CollegeOrUniversity`, **`0 ERRORS`**, **`0 WARNINGS`**; parsed `name`, `jobTitle`, `description`, `email`, `knowsAbout`, `sameAs`, and `alumniOf` verified in host screenshots).
+
 ## 2026-12-10 — Homepage SEO Snippet Fix & Live Production Deployment (`TASK-009`, Commit `fdd65eb`)
 
 - **Full Repo & Resume PDF Scan**: Audited all `git ls-files`, `app/`, `public/`, and `public/Sejeeswarank_Resume.pdf` text extraction (`pypdf`); confirmed `0` remaining `"Pre-Final"` / `"pre-final"` or `"Blockchain Developer"` references.

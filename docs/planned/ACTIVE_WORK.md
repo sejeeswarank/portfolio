@@ -7,6 +7,8 @@
 
 ## Completed Tasks
 
+- **TASK-DOC-016**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the `Person` JSON-LD audit (`TASK-010`), commit `66fe258`, and `validator.schema.org` verification (`0` errors, `0` warnings) — **VERIFIED** (2026-12-10).
+- **TASK-010**: Audited and improved `ProfilePage`/`Person` JSON-LD (`app/page.tsx`, `app/data.ts`, `app/about/page.tsx`, `app/resume/page.tsx`) with plain `email`, updated 2027/Sathyabama `summary`, verified `knowsAbout` and `sameAs`, deployed `66fe258`, and validated live `https://sejeeswarank.me/` via `https://validator.schema.org/` (`0` errors, `0` warnings) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-015**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage SEO snippet alignment (`TASK-009`), commit `fdd65eb`, and live production HTML verification — **VERIFIED** (2026-12-10).
 - **TASK-009**: Updated homepage meta/OG/Twitter description (`152` chars) in `app/layout.tsx`, refined `knowsAbout` in `app/page.tsx`, scanned entire repo & PDF for `Pre-Final year` (`0` hits), verified `pnpm lint`, `tsc --noEmit`, `pnpm build`, pushed commit `fdd65eb` to `origin/main`, and verified live production HTML across all 7 routes on `https://sejeeswarank.me` — **VERIFIED** (2026-12-10).
 - **TASK-DOC-014**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering Bing SEO metadata alignment (`TASK-008`), verified HTML metadata checks, and documentation updates — **VERIFIED** (2026-12-10).

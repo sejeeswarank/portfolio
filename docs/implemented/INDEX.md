@@ -8,3 +8,4 @@
 - [2026-12-10 — SEO Phase 4: Professional Identity Pages & Internal Linking (`TASK-006`)](2026-12-10-seo-phase4-identity-pages.md)
 - [2026-12-10 — Bing SEO Metadata Alignment Across Portfolio Routes (`TASK-008`)](2026-12-10-bing-seo-metadata-fix.md)
 - [2026-12-10 — Homepage Snippet Refresh & Production Deployment Verification (`TASK-009`)](2026-12-10-homepage-snippet-and-deploy-verification.md)
+- [2026-12-10 — Portfolio `Person` JSON-LD Audit & Schema.org Validation (`TASK-010`)](2026-12-10-person-jsonld-audit.md)

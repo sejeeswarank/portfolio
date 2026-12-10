@@ -11,3 +11,4 @@
 | TASK-007 | SEO Phase 5: Google Search Console, Bing Webmaster Tools, CWV & analytics review | PROPOSED | Post-deploy verification |
 | TASK-008 | Fix Bing Webmaster Tools title & meta description metadata across all routes | IMPLEMENTED | Local build and live production HTML verified (2026-12-10); Bing Webmaster Tools re-inspection pending in BWT (`TASK-007`) |
 | TASK-009 | Fix homepage SEO snippet metadata (`152` chars), JSON-LD wording & verify live `fdd65eb` production deploy | VERIFIED | Deployed `fdd65eb` to `origin/main`; verified live HTTPS `200` HTML across all 7 routes on `https://sejeeswarank.me`; GSC re-crawl pending under `TASK-007` |
+| TASK-010 | Audit and improve portfolio `Person` JSON-LD (`email`, `description`, Schema.org validation) | VERIFIED | Deployed `66fe258` to `origin/main`; validated live `https://sejeeswarank.me/` on `https://validator.schema.org/` (`1` `ProfilePage`/`Person`, `0` errors, `0` warnings) |

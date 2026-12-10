@@ -12,6 +12,12 @@
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
+## Recent Changes (2026-12-10 — Portfolio `Person` JSON-LD Audit & Schema.org Validation, `TASK-010`)
+
+- Updated `profileData.summary` in `app/data.ts` so `Person.description` explicitly reflects final-year B.E. Computer Science and Engineering (Blockchain Technology) student status at Sathyabama Institute of Science and Technology, graduating in 2027.
+- Removed `mailto:` prefix from `Person.email` (`"sejeeswaran@gmail.com"`) in `app/page.tsx`, `app/about/page.tsx`, and `app/resume/page.tsx`.
+- Deployed commit `66fe258` and validated live `https://sejeeswarank.me/` on `https://validator.schema.org/`: confirmed `1` `ProfilePage` item with nested `Person`, `0 ERRORS`, and `0 WARNINGS`.
+
 ## Recent Changes (2026-12-10 — Homepage Snippet Metadata & Live Deploy Verification, `TASK-009`)
 
 - Updated `siteDescription` (`152` chars) in `app/layout.tsx` (`Final-year B.E. CSE (Blockchain Technology, 2027) student and AI & Software Development Engineer building AI/ML, Blockchain, and Cloud Security systems.`) synced across `<meta name="description">`, `openGraph.description`, and `twitter.description`.
