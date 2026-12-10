@@ -1,5 +1,13 @@
 # Verification Log
 
+## 2026-12-10 — Bing Discoverability Investigation & Fixes (`TASK-012`, Commit `f52f697`)
+
+- **Diagnostic Probes (`diagnose_bing.py`, `diagnose_bing_part2.py`, `Resolve-DnsName`, Bingbot DNS check)**: Verified `Namecheap` NS -> `Vercel Edge` (`216.198.79.1`, `bom1`), byte-identical `200 OK` HTML across Chrome / BingModern / BingClassic on all `7` canonical routes (`0` blocks/challenges/`noindex`), clean internal links, pre-fix `www.sejeeswarank.me` `200 OK` duplicate host, missing IndexNow setup, and `/favicon.ico` `404`. Verified PTR+A Bingbot DNS check on `157.55.39.1` (`msnbot-157-55-39-1.search.msn.com`). Vercel logs and BWT dashboard could not be accessed due to missing Vercel CLI/MCP auth and external BWT auth.
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes; `.next/routes-manifest.json` `www.sejeeswarank.me` `308` redirect and `.next/server/app/robots.txt.body` verified).
+- **Post-Deploy Live Verification (`verify_live_bing_fixes.py`, Commit `f52f697`)**: Confirmed `308` redirect on `https://www.sejeeswarank.me/` -> `https://sejeeswarank.me/` and `/about`, `200` on clean `/robots.txt`, `200` on `/26599e9e3c2a4d1a843a031ae51a0cb6.txt`, and `HTTP 202` Accepted on single IndexNow `POST https://api.indexnow.org/indexnow` (`6` unsubmitted subpages only). Bing indexing status remains pending BWT confirmation (`TASK-007`).
+
 ## 2026-12-10 — Professional Title Standardization (`TASK-011`, Commit `3ae6696`)
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

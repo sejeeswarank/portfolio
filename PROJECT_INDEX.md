@@ -26,4 +26,5 @@ Mandatory entry point for loading persistent project context.
 - [Error Index](docs/errors/ERROR_INDEX.md) — Recorded errors and resolutions
 - [Test Strategy](docs/testing/TEST_STRATEGY.md) — Build, lint, and verification approach
 - [Verification Log](docs/testing/VERIFICATION_LOG.md) — Executed checks and outcomes
+- [Bing Discoverability Investigation](docs/testing/2026-12-10-bing-discoverability-investigation.md) — Bingbot HTTP/DNS, redirect, `robots.txt`, and IndexNow diagnostic report
 - [Decisions Index](docs/decisions/INDEX.md) — Architecture decision records

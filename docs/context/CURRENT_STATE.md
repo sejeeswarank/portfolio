@@ -12,6 +12,11 @@
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
+## Recent Changes (2026-12-10 — Bing Discoverability Investigation & Fixes, `TASK-012`)
+
+- Audited live `sejeeswarank.me` DNS (`Namecheap -> Vercel`), redirects, Bingbot vs Chrome responses (`200 OK`, identical HTML across all `7` routes), internal links, SSR content, and IndexNow status; documented full evidence in [2026-12-10-bing-discoverability-investigation.md](../testing/2026-12-10-bing-discoverability-investigation.md).
+- Implemented evidence-backed fixes (commit `f52f697`): `next.config.js` permanent `www.sejeeswarank.me` -> `https://sejeeswarank.me` redirect (`308`), cleaned `app/robots.ts` (`Host:` removed), added static IndexNow key (`public/26599e9e3c2a4d1a843a031ae51a0cb6.txt`), and sent one `api.indexnow.org` notification (`HTTP 202`) covering the `6` unsubmitted subpages (`/about`, `/resume`, `/projects/*`).
+
 ## Recent Changes (2026-12-10 — Professional Title Standardization, `TASK-011`)
 
 - Standardized `profileData.roleLine`, `Hero.tsx` `<h1>`, `Contact.tsx`, `/about` metadata (`56` / `148` chars) & visible subtitle (`AI & Software Development Engineer · Final-Year B.E. CSE (Blockchain Technology, 2027)`), and `/resume` metadata (`57` / `145` chars) & visible subtitle to **`AI & Software Development Engineer`** backed by `profileData.seoJobTitle`.
@@ -53,6 +58,7 @@
 
 - GitHub (`github.com/sejeeswarank`) and LinkedIn (`in/sejeeswarank`) must be updated externally by the user using [PROFILE_IDENTITY_KIT.md](PROFILE_IDENTITY_KIT.md).
 - [public/Sejeeswarank_Resume.pdf](../../public/Sejeeswarank_Resume.pdf) is a static PDF and was not edited; replace manually if its embedded email still shows the previous address.
-- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits deployment; Bing Webmaster Tools title/description warnings from `TASK-008` remain pending live verification after deploy, and IndexNow automation is not yet configured.
+- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits search engine confirmation and authenticated dashboard access; Vercel server logs (`vercel logs` / MCP), live Bing Webmaster Tools Crawl/Indexing reports, and real visitor Bingbot IPs could not be inspected from this session due to expired/missing Vercel and BWT credentials.
+- `/favicon.ico` returns `404` (`12,494` B HTML) when probed directly without using `<link rel="icon" href="/logos/kctracker.png">`.
 - Semrush MCP is not connected in the workspace tooling environment, preventing live Semrush Site Audit runs from this session.
 - Legacy `portfolio_thumbnail.png` in the project root is superseded by `public/og-portfolio.png`.
