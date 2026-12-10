@@ -14,9 +14,9 @@ const uniqueSkillCount = new Set(
   skillCategories.flatMap(category => category.skills.map(skill => skill.name))
 ).size
 
-const aboutTitle = 'About Sejeeswaran K | Software Development Engineer'
+const aboutTitle = 'About Sejeeswaran K | AI & Software Development Engineer'
 const aboutDescription =
-  'Learn about Sejeeswaran K, a final-year CSE student focused on AI, software development, backend engineering and cloud security.'
+  'About Sejeeswaran K, final-year B.E. CSE (Blockchain Technology, 2027) student and AI & Software Development Engineer building AI and cloud systems.'
 
 export const metadata: Metadata = {
   title: {
@@ -124,7 +124,7 @@ export default function AboutPage() {
               About {profileData.name}
             </h1>
             <p className="text-base md:text-lg font-medium text-[#4A4A4A] mb-5">
-              {profileData.roleLine} · Final-Year B.E. CSE (Class of 2027)
+              {profileData.seoJobTitle} · Final-Year B.E. CSE (Blockchain Technology, 2027)
             </p>
             <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6">
               {profileData.summary} Across {uniqueSkillCount} technologies spanning Python, TypeScript, Next.js,

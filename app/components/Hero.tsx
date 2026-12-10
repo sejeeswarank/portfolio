@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { projects, skillCategories } from '../data'
+import { profileData, projects, skillCategories } from '../data'
 import Icon from './Icons'
 
 const GITHUB_USERNAME = 'sejeeswarank'
@@ -87,7 +87,7 @@ export default function Hero() {
             Sejees<span className="text-[#1B4FD8]">waran</span> K
             <span className="sr-only"> | </span>
             <span className="block font-sans font-normal text-base md:text-lg text-[#4A4A4A] mt-4 md:mt-5 leading-normal tracking-tight">
-              AI Software Engineer · Software Development Engineer
+              {profileData.seoJobTitle}
             </span>
           </h1>
           <p className="fade-up visible text-sm md:text-base text-[#888] leading-relaxed max-w-2xl mb-8 md:mb-12" style={{ transitionDelay: '0.42s' }}>

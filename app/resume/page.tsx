@@ -11,9 +11,9 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Icon from '../components/Icons'
 
-const resumeTitle = 'Sejeeswaran K Resume | Software Development Engineer'
+const resumeTitle = 'Sejeeswaran K Resume | AI & Software Development Engineer'
 const resumeDescription =
-  "View Sejeeswaran K's HTML resume and PDF download covering B.E. CSE (2027), AI & software skills, DSA profile, projects, and certifications."
+  'View the HTML resume and PDF for Sejeeswaran K, AI & Software Development Engineer and final-year B.E. CSE (Blockchain Technology, 2027) student.'
 
 export const metadata: Metadata = {
   title: {
@@ -142,7 +142,7 @@ export default function ResumePage() {
                 </span>
               </div>
               <p className="text-sm md:text-base font-medium text-[#4A4A4A] mb-4">
-                {profileData.roleLine}
+                {profileData.seoJobTitle}
               </p>
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs md:text-sm text-[#4A4A4A]">
                 <a href={`mailto:${profileData.email}`} className="hover:text-[#1B4FD8] transition-colors">

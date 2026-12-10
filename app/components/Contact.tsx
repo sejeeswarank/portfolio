@@ -17,7 +17,7 @@ export default function Contact() {
           <div className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-3">Get In Touch</div>
           <h2 className="font-serif text-3xl md:text-5xl tracking-tight text-white mb-4">Connect for SDE &amp; AI Roles</h2>
           <p className="text-sm md:text-base text-white/50 max-w-lg mx-auto leading-relaxed mb-4">
-            I&apos;m a final-year CSE student (Class of 2027) open to AI Software Engineer &amp; SDE internships and 2027 full-time roles. Feel free to reach out, I&apos;d love to chat!
+            I&apos;m a final-year B.E. CSE (Blockchain Technology, Class of 2027) student open to {profileData.seoJobTitle} internships and 2027 full-time roles. Feel free to reach out, I&apos;d love to chat!
           </p>
           <div className="flex items-center justify-center gap-5 text-xs md:text-sm font-medium text-white/70 mb-10 md:mb-12">
             <Link href="/about" className="hover:text-white underline underline-offset-4 transition-colors">

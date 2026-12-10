@@ -556,10 +556,10 @@ export const profileData = {
   githubUrl: 'https://github.com/sejeeswarank',
   linkedinUrl: 'https://www.linkedin.com/in/sejeeswarank',
   resumePdfUrl: '/Sejeeswarank_Resume.pdf',
-  roleLine: 'AI Software Engineer · Software Development Engineer',
+  roleLine: 'AI & Software Development Engineer',
   seoJobTitle: 'AI & Software Development Engineer',
   availability:
-    'Final-year B.E. CSE (Class of 2027) — open to internships and 2027 full-time SDE & AI engineering roles.',
+    'Final-year B.E. CSE (Blockchain Technology, Class of 2027) — open to internships and 2027 full-time AI & Software Development Engineer roles.',
   summary:
     'Final-year B.E. Computer Science and Engineering (Blockchain Technology) student at Sathyabama Institute of Science and Technology, graduating in 2027, building full-stack, cloud-deployed applications with interactive dashboard UIs, real-time data pipelines, and relational + NoSQL data design across AI/ML, Blockchain, and Cloud Security.',
   education: [
