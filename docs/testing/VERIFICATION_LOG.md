@@ -1,5 +1,12 @@
 # Verification Log
 
+## 2026-12-10 — Professional Title Standardization (`TASK-011`, Commit `3ae6696`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static & Live HTML Consistency Verification (`.next/server/app/*.html` and live `https://sejeeswarank.me` after commit `3ae6696`)**: Verified `HTTP 200` across all 7 routes, `0` `"AI Software Engineer"` / `"Pre-Final"` / `"Blockchain Developer"` hits, `/` (`50`/`152` chars), `/about` (`56`/`148` chars), and `/resume` (`57`/`145` chars) matching `AI & Software Development Engineer` across `<title>`, `<meta name="description">`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `Person.jobTitle`, Hero `<h1>`, `/about`, and `/resume`, with valid single JSON-LD blocks and `B.E. CSE (Blockchain Technology)` + `2027` intact.
+
 ## 2026-12-10 — Portfolio `Person` JSON-LD Audit & Schema.org Validation (`TASK-010`, Commit `66fe258`)
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

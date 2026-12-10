@@ -8,9 +8,14 @@
 - Unified profile, contact, and metadata baseline:
   - Contact email (`sejeeswaran@gmail.com`) and shared `profileData` synchronized across `/`, `/about`, `/resume`, `Contact.tsx`, `Footer.tsx`, and JSON-LD.
   - SEO `<title>`, `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` use `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`). Indexable subpages (`/about`, `/resume`, and `/projects/[slug]`) set `title: { absolute: ... }` (`34`–`52` chars) and grounded `128`–`148` char meta descriptions synchronized with `openGraph` and `twitter` metadata.
-  - Hero `<h1>` uses `Sejeeswaran K | AI Software Engineer · Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards (`8` Projects Built, `46` Technologies) are derived from `app/data.ts` alongside `7.82` CGPA and live GitHub Contributions.
+  - Hero `<h1>` uses `Sejeeswaran K | AI & Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards (`8` Projects Built, `46` Technologies) are derived from `app/data.ts` alongside `7.82` CGPA and live GitHub Contributions.
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
+
+## Recent Changes (2026-12-10 — Professional Title Standardization, `TASK-011`)
+
+- Standardized `profileData.roleLine`, `Hero.tsx` `<h1>`, `Contact.tsx`, `/about` metadata (`56` / `148` chars) & visible subtitle (`AI & Software Development Engineer · Final-Year B.E. CSE (Blockchain Technology, 2027)`), and `/resume` metadata (`57` / `145` chars) & visible subtitle to **`AI & Software Development Engineer`** backed by `profileData.seoJobTitle`.
+- Deployed commit `3ae6696` to `origin/main` and verified live production HTML across all `7` routes on `https://sejeeswarank.me`.
 
 ## Recent Changes (2026-12-10 — Portfolio `Person` JSON-LD Audit & Schema.org Validation, `TASK-010`)
 

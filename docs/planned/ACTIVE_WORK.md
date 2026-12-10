@@ -7,6 +7,8 @@
 
 ## Completed Tasks
 
+- **TASK-DOC-017**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering title standardization (`TASK-011`), commit `3ae6696`, and live multi-route HTML verification — **VERIFIED** (2026-12-10).
+- **TASK-011**: Standardized `AI & Software Development Engineer` across `profileData.seoJobTitle`, `profileData.roleLine`, `Hero.tsx`, `Contact.tsx`, `/about` (`56` / `148` chars) & `/resume` (`57` / `145` chars) metadata + visible content, and Open Graph / Twitter tags; verified lint, tsc, build, local HTML, commit `3ae6696`, and live `https://sejeeswarank.me` HTML — **VERIFIED** (2026-12-10).
 - **TASK-DOC-016**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the `Person` JSON-LD audit (`TASK-010`), commit `66fe258`, and `validator.schema.org` verification (`0` errors, `0` warnings) — **VERIFIED** (2026-12-10).
 - **TASK-010**: Audited and improved `ProfilePage`/`Person` JSON-LD (`app/page.tsx`, `app/data.ts`, `app/about/page.tsx`, `app/resume/page.tsx`) with plain `email`, updated 2027/Sathyabama `summary`, verified `knowsAbout` and `sameAs`, deployed `66fe258`, and validated live `https://sejeeswarank.me/` via `https://validator.schema.org/` (`0` errors, `0` warnings) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-015**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage SEO snippet alignment (`TASK-009`), commit `fdd65eb`, and live production HTML verification — **VERIFIED** (2026-12-10).
