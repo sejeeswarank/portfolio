@@ -82,7 +82,7 @@ const aboutJsonLd = [
       url: profileData.siteUrl,
       image: `${profileData.siteUrl}/og-portfolio.png`,
       jobTitle: profileData.seoJobTitle,
-      email: `mailto:${profileData.email}`,
+      email: profileData.email,
       alumniOf: {
         '@type': 'CollegeOrUniversity',
         name: profileData.education[0].institution,

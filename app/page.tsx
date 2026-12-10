@@ -19,7 +19,7 @@ const profileJsonLd = {
     image: `${profileData.siteUrl}/og-portfolio.png`,
     jobTitle: profileData.seoJobTitle,
     description: profileData.summary,
-    email: `mailto:${profileData.email}`,
+    email: profileData.email,
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: profileData.education[0].institution,

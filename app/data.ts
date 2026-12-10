@@ -561,7 +561,7 @@ export const profileData = {
   availability:
     'Final-year B.E. CSE (Class of 2027) — open to internships and 2027 full-time SDE & AI engineering roles.',
   summary:
-    'Final-year B.E. Computer Science and Engineering (Blockchain Technology) undergraduate building full-stack, cloud-deployed applications with interactive dashboard UIs, real-time data pipelines, and relational + NoSQL data design across AI/ML, Blockchain, and Cloud Security.',
+    'Final-year B.E. Computer Science and Engineering (Blockchain Technology) student at Sathyabama Institute of Science and Technology, graduating in 2027, building full-stack, cloud-deployed applications with interactive dashboard UIs, real-time data pipelines, and relational + NoSQL data design across AI/ML, Blockchain, and Cloud Security.',
   education: [
     {
       institution: 'Sathyabama Institute of Science and Technology',
