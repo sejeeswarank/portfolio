@@ -13,7 +13,7 @@ const dmSerif = DM_Serif_Display({
 
 const siteTitle = 'Sejeeswaran K | AI & Software Development Engineer'
 const siteDescription =
-  "Explore Sejeeswaran K's software and AI projects, technical skills and engineering work as a final-year B.E. CSE student graduating in 2027."
+  'Final-year B.E. CSE (Blockchain Technology, 2027) student and AI & Software Development Engineer building AI/ML, Blockchain, and Cloud Security systems.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sejeeswarank.me'),

@@ -28,7 +28,7 @@ const profileJsonLd = {
       'Artificial Intelligence',
       'Machine Learning',
       'Software Engineering',
-      'Blockchain Development',
+      'Blockchain Technology',
       'Cloud Security',
       'Python',
       'TypeScript',
