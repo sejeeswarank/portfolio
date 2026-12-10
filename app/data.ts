@@ -7,6 +7,8 @@ export type ProjectDownload = {
 
 export type ProjectCaseStudy = {
   slug: string
+  seoTitle: string
+  seoDescription: string
   role: string
   repoName: string
   overview: string
@@ -61,6 +63,9 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       slug: 'agrichain',
+      seoTitle: 'AgriChain | Blockchain Crop Insurance',
+      seoDescription:
+        'Explore AgriChain, a decentralized parametric crop insurance dApp pairing Ethereum Solidity smart contracts with a signed Open-Meteo weather oracle.',
       role: 'Smart Contract, Oracle & Full-Stack Engineer',
       repoName: 'sejeeswarank/AgriChain',
       overview:
@@ -145,6 +150,9 @@ export const projects: Project[] = [
     metrics: ['7 Bank Parsers', 'AES-256 + PBKDF2 (600K)', '100% Offline Multi-User'],
     caseStudy: {
       slug: 'kctracker',
+      seoTitle: 'KCTracker | Bank Statement & Ledger Management',
+      seoDescription:
+        'Explore KCTracker, an offline-first application for bank statement parsing, transaction management and personal financial ledger tracking.',
       role: 'Full-Stack & Product Engineer',
       repoName: 'sejeeswarank/KCTracker',
       overview:
@@ -238,6 +246,9 @@ export const projects: Project[] = [
     metrics: ['4 Disease Models', '80/80 Pytest Passing', 'Hybrid Rules + ML'],
     caseStudy: {
       slug: 'chronocare-ai',
+      seoTitle: 'ChronoCare AI | Healthcare Project',
+      seoDescription:
+        'Explore ChronoCare AI, a hybrid ML and rule-engine healthcare prototype spanning four chronic disease models, Flask APIs, React, and PDF reports.',
       role: 'ML & Full-Stack Software Engineer',
       repoName: 'sejeeswarank/ChronoCare',
       overview:
@@ -331,6 +342,9 @@ export const projects: Project[] = [
     metrics: ['9 COCO Classes', 'LAB CLAHE + Centroid', '2.0s Alert Cooldown'],
     caseStudy: {
       slug: 'geofence-vision',
+      seoTitle: 'GeoFence Vision | AI & Geospatial Project',
+      seoDescription:
+        'Explore GeoFence Vision, a real-time FastAPI, OpenCV, and YOLOv8 surveillance workspace with centroid tracking and Shapely polygon geo-fencing.',
       role: 'Computer Vision & Backend Engineer',
       repoName: 'sejeeswarank/GeoFence',
       overview:

@@ -1,5 +1,13 @@
 # Verification Log
 
+## 2026-12-10 — Bing SEO Metadata Alignment Across All Portfolio Routes (`TASK-008`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes) on retry 2 after two transient Windows sandbox `EPERM: operation not permitted, mkdir 'E:\Resume\portfolio\.next\server\app\about'` failures.
+- **Static HTML Metadata Audit (`.next/server/app/*.html` via Python `HTMLParser`)**: Verified all 7 indexable routes (`/` `50`/`140`, `/about` `51`/`128`, `/resume` `52`/`140`, `/projects/kctracker` `46`/`138`, `/projects/geofence-vision` `41`/`143`, `/projects/chronocare-ai` `34`/`145`, `/projects/agrichain` `37`/`148`) have exactly 1 `<title>`, 1 `<meta name="description">`, unique values, exact HTTPS `<link rel="canonical">`, matching `og:title`/`og:description`/`og:url` and `twitter:title`/`twitter:description`, zero `<meta name="keywords">`, zero `noindex`/`noarchive`/`nosnippet`/`nocache` directives, and valid JSON-LD.
+- **Live Search Console / Semrush Status**: **NOT RUN LOCALLY** — Semrush MCP is not connected in this session, and live Bing Webmaster Tools re-inspection remains pending Vercel deployment (`TASK-007`).
+
 ## 2026-12-10 — Homepage Browser Tab `<title>` Restored (`Sejeeswaran K | AI & Software Development Engineer`)
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

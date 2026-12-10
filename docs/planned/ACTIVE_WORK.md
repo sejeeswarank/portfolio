@@ -3,9 +3,11 @@
 ## Upcoming / Blocked Tasks
 
 - **TASK-007**: SEO Phase 5 (Google Search Console, Bing Webmaster Tools, Core Web Vitals & live analytics review after deploy) — **PROPOSED**.
+- **TASK-008**: Fix Bing Webmaster Tools title (`34`–`52` chars) & meta description (`128`–`148` chars) metadata across `/`, `/about`, `/resume`, and `/projects/[slug]` (`kctracker`, `geofence-vision`, `chronocare-ai`, `agrichain`) — **IMPLEMENTED** (local lint, TypeScript, Next.js build, and `.next/server/app/*.html` checks passed 2026-12-10; live Bing Webmaster Tools inspection pending deploy).
 
 ## Completed Tasks
 
+- **TASK-DOC-014**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering Bing SEO metadata alignment (`TASK-008`), verified HTML metadata checks, and documentation updates — **VERIFIED** (2026-12-10).
 - **TASK-DOC-013**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) reflecting the restored homepage `<title>` (`Sejeeswaran K | AI & Software Development Engineer`) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-012**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the Navbar `/` logo link and hash-free homepage smooth scrolling — **VERIFIED** (2026-12-10).
 - **TASK-DOC-011**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage project card medium sizing and metric pill removal — **VERIFIED** (2026-12-10).

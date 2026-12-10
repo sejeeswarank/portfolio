@@ -11,14 +11,17 @@ const dmSerif = DM_Serif_Display({
   variable: '--font-serif'
 })
 
+const siteTitle = 'Sejeeswaran K | AI & Software Development Engineer'
+const siteDescription =
+  "Explore Sejeeswaran K's software and AI projects, technical skills and engineering work as a final-year B.E. CSE student graduating in 2027."
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://sejeeswarank.me'),
   title: {
-    default: 'Sejeeswaran K | AI & Software Development Engineer',
+    default: siteTitle,
     template: '%s | Sejeeswaran K',
   },
-  description:
-    'Final-year B.E. CSE (2027) building AI/ML, Blockchain & Cloud Security systems. Open to AI & Software Development Engineer internships and 2027 roles.',
+  description: siteDescription,
   authors: [{ name: 'Sejeeswaran K', url: 'https://sejeeswarank.me' }],
   creator: 'Sejeeswaran K',
   alternates: {
@@ -35,9 +38,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Final-year B.E. CSE (Class of 2027) portfolio showcasing 8 systems in AI/ML, Blockchain, and Cloud Security. Open to internships and 2027 full-time roles.',
+    title: siteTitle,
+    description: siteDescription,
     url: 'https://sejeeswarank.me',
     siteName: 'Sejeeswaran K Portfolio',
     locale: 'en_US',
@@ -50,15 +52,14 @@ export const metadata: Metadata = {
         url: '/og-portfolio.png',
         width: 1200,
         height: 630,
-        alt: 'Sejeeswaran K | AI & Software Development Engineer',
+        alt: siteTitle,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Final-year B.E. CSE (2027) building AI/ML, Blockchain & Cloud Security systems. Open to internships and 2027 full-time roles.',
+    title: siteTitle,
+    description: siteDescription,
     images: ['/og-portfolio.png'],
   },
   icons: {

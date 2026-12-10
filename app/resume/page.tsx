@@ -11,17 +11,21 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Icon from '../components/Icons'
 
+const resumeTitle = 'Sejeeswaran K Resume | Software Development Engineer'
+const resumeDescription =
+  "View Sejeeswaran K's HTML resume and PDF download covering B.E. CSE (2027), AI & software skills, DSA profile, projects, and certifications."
+
 export const metadata: Metadata = {
-  title: 'Resume',
-  description:
-    'HTML resume and PDF download for Sejeeswaran K — Final-year B.E. CSE (Blockchain Technology, Class of 2027, CGPA 7.82) building AI/ML, Blockchain, and Full-Stack systems.',
+  title: {
+    absolute: resumeTitle,
+  },
+  description: resumeDescription,
   alternates: {
     canonical: '/resume',
   },
   openGraph: {
-    title: 'Resume — Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Education, DSA (120+ LeetCode problems), full-stack/AI/blockchain skills, shipped projects, and certifications with PDF download.',
+    title: resumeTitle,
+    description: resumeDescription,
     url: 'https://sejeeswarank.me/resume',
     siteName: 'Sejeeswaran K Portfolio',
     type: 'profile',
@@ -33,15 +37,14 @@ export const metadata: Metadata = {
         url: '/og-portfolio.png',
         width: 1200,
         height: 630,
-        alt: 'Sejeeswaran K Resume — AI & Software Development Engineer',
+        alt: resumeTitle,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Resume — Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Education, skills, projects, and certifications for Sejeeswaran K (B.E. CSE Class of 2027).',
+    title: resumeTitle,
+    description: resumeDescription,
     images: ['/og-portfolio.png'],
   },
 }

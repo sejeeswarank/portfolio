@@ -21,19 +21,21 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = getProjectByCaseStudySlug(params.slug)
   if (!project) return {}
 
-  const title = `${project.name} — ${project.tagline}`
-  const description = project.caseStudy.overview
+  const { seoTitle, seoDescription, slug } = project.caseStudy
+  const canonicalUrl = `https://sejeeswarank.me/projects/${slug}`
 
   return {
-    title,
-    description,
+    title: {
+      absolute: seoTitle,
+    },
+    description: seoDescription,
     alternates: {
-      canonical: `/projects/${project.caseStudy.slug}`,
+      canonical: `/projects/${slug}`,
     },
     openGraph: {
-      title: `${title} | Sejeeswaran K`,
-      description,
-      url: `https://sejeeswarank.me/projects/${project.caseStudy.slug}`,
+      title: seoTitle,
+      description: seoDescription,
+      url: canonicalUrl,
       siteName: 'Sejeeswaran K Portfolio',
       type: 'article',
       images: [
@@ -41,14 +43,14 @@ export function generateMetadata({ params }: Props): Metadata {
           url: '/og-portfolio.png',
           width: 1200,
           height: 630,
-          alt: `${project.name} case study — Sejeeswaran K`,
+          alt: seoTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | Sejeeswaran K`,
-      description,
+      title: seoTitle,
+      description: seoDescription,
       images: ['/og-portfolio.png'],
     },
   }

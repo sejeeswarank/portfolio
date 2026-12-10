@@ -7,10 +7,15 @@
 - Multi-route App Router portfolio (`/`, `/about`, `/resume`, and 4 SSG flagship case study routes under `/projects/[slug]`: `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`), sharing `Navbar`, `Footer`, and `profileData` (`app/data.ts`), plus `ProfilePage`/`AboutPage`/`Person`, `BreadcrumbList`, and `SoftwareApplication`/`SoftwareSourceCode` JSON-LD.
 - Unified profile, contact, and metadata baseline:
   - Contact email (`sejeeswaran@gmail.com`) and shared `profileData` synchronized across `/`, `/about`, `/resume`, `Contact.tsx`, `Footer.tsx`, and JSON-LD.
-  - SEO `<title>`, `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` use `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`), with `%s | Sejeeswaran K` on subpages.
+  - SEO `<title>`, `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` use `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`). Indexable subpages (`/about`, `/resume`, and `/projects/[slug]`) set `title: { absolute: ... }` (`34`–`52` chars) and grounded `128`–`148` char meta descriptions synchronized with `openGraph` and `twitter` metadata.
   - Hero `<h1>` uses `Sejeeswaran K | AI Software Engineer · Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards (`8` Projects Built, `46` Technologies) are derived from `app/data.ts` alongside `7.82` CGPA and live GitHub Contributions.
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
+
+## Recent Changes (2026-12-10 — Bing SEO Metadata Optimization Across Portfolio Routes, `TASK-008`)
+
+- Updated root and route metadata across `app/layout.tsx`, `app/about/page.tsx`, `app/resume/page.tsx`, `app/data.ts` (`ProjectCaseStudy.seoTitle` / `seoDescription`), and `app/projects/[slug]/page.tsx` (`generateMetadata()`).
+- Eliminated root title-template inflation on subpages via `title: { absolute: ... }` (`34`–`52` chars), tuned meta descriptions (`128`–`148` chars), and synchronized `openGraph` and `twitter` `title`/`description` across all 7 indexable routes (`/`, `/about`, `/resume`, `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`).
 
 ## Recent Changes (2026-12-10 — Hash-Free Navbar Smooth Scroll & Logo Link)
 
@@ -31,5 +36,6 @@
 
 - GitHub (`github.com/sejeeswarank`) and LinkedIn (`in/sejeeswarank`) must be updated externally by the user using [PROFILE_IDENTITY_KIT.md](PROFILE_IDENTITY_KIT.md).
 - [public/Sejeeswarank_Resume.pdf](../../public/Sejeeswarank_Resume.pdf) is a static PDF and was not edited; replace manually if its embedded email still shows the previous address.
-- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits deployment.
+- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits deployment; Bing Webmaster Tools title/description warnings from `TASK-008` remain pending live verification after deploy, and IndexNow automation is not yet configured.
+- Semrush MCP is not connected in the workspace tooling environment, preventing live Semrush Site Audit runs from this session.
 - Legacy `portfolio_thumbnail.png` in the project root is superseded by `public/og-portfolio.png`.

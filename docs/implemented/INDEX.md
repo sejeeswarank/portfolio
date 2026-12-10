@@ -6,3 +6,4 @@
 - [2026-12-10 — ESLint Setup & Phase 2 Final Audit (`TASK-002`)](2026-12-10-eslint-and-phase2-audit.md)
 - [2026-12-10 — SEO Phase 3: Flagship Project Case Studies & Contact/Bio Alignment (`TASK-005`)](2026-12-10-seo-phase3-flagship-case-studies.md)
 - [2026-12-10 — SEO Phase 4: Professional Identity Pages & Internal Linking (`TASK-006`)](2026-12-10-seo-phase4-identity-pages.md)
+- [2026-12-10 — Bing SEO Metadata Alignment Across Portfolio Routes (`TASK-008`)](2026-12-10-bing-seo-metadata-fix.md)

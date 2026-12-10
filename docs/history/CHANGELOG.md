@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- **Changed (Bing SEO Metadata Alignment — `TASK-008`)**: Standardized route titles (`34`–`52` chars) using `title: { absolute: ... }` on `/about`, `/resume`, and `/projects/[slug]`, added `seoTitle`/`seoDescription` fields to `ProjectCaseStudy` in `app/data.ts`, tuned meta descriptions (`128`–`148` chars) grounded in actual repository capabilities, and aligned `openGraph` and `twitter` tags to match page titles and descriptions across all 7 routes (`app/layout.tsx`, `app/about/page.tsx`, `app/resume/page.tsx`, `app/data.ts`, `app/projects/[slug]/page.tsx`).
 - **Changed (Browser Tab `<title>` Restored)**: Restored `title.default` in `app/layout.tsx` to `'Sejeeswaran K | AI & Software Development Engineer'`.
 - **Changed (Navbar Smooth Scroll)**: Updated `app/components/Navbar.tsx` logo link to `/` and added `usePathname()`-aware smooth scrolling for `Projects`, `Skills`, and `Contact` on `/` without appending `#` fragments to the URL, preserving `/#...` navigation on subpages.
 - **Changed (Project Card UI Polish)**: Removed metric pill badges from homepage project cards in `app/components/Projects.tsx` (retaining them on `/projects/[slug]` pages) and compacted grid card padding, logo size, tag pills, and spacing to medium height.

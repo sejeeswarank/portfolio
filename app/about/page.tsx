@@ -14,17 +14,21 @@ const uniqueSkillCount = new Set(
   skillCategories.flatMap(category => category.skills.map(skill => skill.name))
 ).size
 
+const aboutTitle = 'About Sejeeswaran K | Software Development Engineer'
+const aboutDescription =
+  'Learn about Sejeeswaran K, a final-year CSE student focused on AI, software development, backend engineering and cloud security.'
+
 export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'About Sejeeswaran K — Final-year B.E. CSE (Blockchain Technology, Class of 2027) undergraduate at Sathyabama Institute of Science and Technology building AI/ML, Blockchain, and Cloud Security systems.',
+  title: {
+    absolute: aboutTitle,
+  },
+  description: aboutDescription,
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Education, technical focus across AI/ML, Blockchain, and Cloud Security, engineering approach, and 2027 internship/full-time career direction.',
+    title: aboutTitle,
+    description: aboutDescription,
     url: 'https://sejeeswarank.me/about',
     siteName: 'Sejeeswaran K Portfolio',
     type: 'profile',
@@ -36,15 +40,14 @@ export const metadata: Metadata = {
         url: '/og-portfolio.png',
         width: 1200,
         height: 630,
-        alt: 'About Sejeeswaran K — AI & Software Development Engineer',
+        alt: aboutTitle,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Sejeeswaran K | AI & Software Development Engineer',
-    description:
-      'Final-year B.E. CSE (Class of 2027) building end-to-end systems in AI/ML, Blockchain, and Cloud Security.',
+    title: aboutTitle,
+    description: aboutDescription,
     images: ['/og-portfolio.png'],
   },
 }
