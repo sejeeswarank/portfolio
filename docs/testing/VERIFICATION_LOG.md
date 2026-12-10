@@ -1,5 +1,14 @@
 # Verification Log
 
+## 2026-12-10 — Homepage SEO Snippet Fix & Live Production Deployment (`TASK-009`, Commit `fdd65eb`)
+
+- **Full Repo & Resume PDF Scan**: Audited all `git ls-files`, `app/`, `public/`, and `public/Sejeeswarank_Resume.pdf` text extraction (`pypdf`); confirmed `0` remaining `"Pre-Final"` / `"pre-final"` or `"Blockchain Developer"` references.
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static HTML Audit (`.next/server/app/*.html`)**: Verified `<meta name="description">`, `og:description`, and `twitter:description` (`152` chars) match `'Final-year B.E. CSE (Blockchain Technology, 2027) student and AI & Software Development Engineer building AI/ML, Blockchain, and Cloud Security systems.'`, JSON-LD `ProfilePage`/`Person` (`jobTitle: "AI & Software Development Engineer"`, `knowsAbout` uses `"Blockchain Technology"`), and all 7 routes pass length/canonical/uniqueness checks.
+- **Live Production Verification (`https://sejeeswarank.me` after deploying `fdd65eb`)**: Verified `HTTP 200` on `/`, `/about`, `/resume`, `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, and `/projects/agrichain` with `0` `Pre-Final` or `Blockchain Developer` strings, updated `/` `TITLE` (`50` chars), `META_DESC`/`OG_DESC`/`TW_DESC` (`152` chars), `JSONLD`, and visible Hero text (`Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security.`). Note: Google Search indexing/snippet updates await Googlebot re-crawl (`TASK-007`).
+
 ## 2026-12-10 — Bing SEO Metadata Alignment Across All Portfolio Routes (`TASK-008`)
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

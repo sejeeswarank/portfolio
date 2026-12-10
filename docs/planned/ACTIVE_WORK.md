@@ -3,10 +3,12 @@
 ## Upcoming / Blocked Tasks
 
 - **TASK-007**: SEO Phase 5 (Google Search Console, Bing Webmaster Tools, Core Web Vitals & live analytics review after deploy) — **PROPOSED**.
-- **TASK-008**: Fix Bing Webmaster Tools title (`34`–`52` chars) & meta description (`128`–`148` chars) metadata across `/`, `/about`, `/resume`, and `/projects/[slug]` (`kctracker`, `geofence-vision`, `chronocare-ai`, `agrichain`) — **IMPLEMENTED** (local lint, TypeScript, Next.js build, and `.next/server/app/*.html` checks passed 2026-12-10; live Bing Webmaster Tools inspection pending deploy).
+- **TASK-008**: Fix Bing Webmaster Tools title (`34`–`52` chars) & meta description (`128`–`152` chars) metadata across `/`, `/about`, `/resume`, and `/projects/[slug]` (`kctracker`, `geofence-vision`, `chronocare-ai`, `agrichain`) — **IMPLEMENTED** (local build and live production HTML verified 2026-12-10; Bing Webmaster Tools re-inspection pending in BWT under `TASK-007`).
 
 ## Completed Tasks
 
+- **TASK-DOC-015**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage SEO snippet alignment (`TASK-009`), commit `fdd65eb`, and live production HTML verification — **VERIFIED** (2026-12-10).
+- **TASK-009**: Updated homepage meta/OG/Twitter description (`152` chars) in `app/layout.tsx`, refined `knowsAbout` in `app/page.tsx`, scanned entire repo & PDF for `Pre-Final year` (`0` hits), verified `pnpm lint`, `tsc --noEmit`, `pnpm build`, pushed commit `fdd65eb` to `origin/main`, and verified live production HTML across all 7 routes on `https://sejeeswarank.me` — **VERIFIED** (2026-12-10).
 - **TASK-DOC-014**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering Bing SEO metadata alignment (`TASK-008`), verified HTML metadata checks, and documentation updates — **VERIFIED** (2026-12-10).
 - **TASK-DOC-013**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) reflecting the restored homepage `<title>` (`Sejeeswaran K | AI & Software Development Engineer`) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-012**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the Navbar `/` logo link and hash-free homepage smooth scrolling — **VERIFIED** (2026-12-10).
