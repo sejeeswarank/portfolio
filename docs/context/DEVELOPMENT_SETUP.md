@@ -11,4 +11,5 @@
 - Development server: `pnpm dev`
 - Production build: `pnpm build`
 - Start production server: `pnpm start`
-- Lint: `pnpm lint` (Note: currently prompts interactively until ESLint config is initialized)
+- Lint: `pnpm lint` (runs non-interactive `next lint --dir app --max-warnings 0` using `.eslintrc.json`)
+- Type-check: `pnpm exec tsc --noEmit`

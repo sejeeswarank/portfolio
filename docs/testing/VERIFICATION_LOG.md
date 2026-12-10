@@ -1,5 +1,85 @@
 # Verification Log
 
+## 2026-12-10 — Project Card Medium Sizing & Metric Pill Removal
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static HTML Inspection** (`index.html`): Confirmed `7 Bank Parsers`, `4 Disease Models`, `9 COCO Classes`, and `ECDSA Weather Oracle` metric pills no longer render on `/` while case study links remain intact.
+
+## 2026-12-10 — Homepage Browser Tab `<title>` Update (`Sejeeswaran K`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes) on retry after a transient Windows sandbox `EPERM` on `mkdir`.
+- **Static HTML Inspection** (`index.html`): Verified `<title>Sejeeswaran K</title>`, `og:title` and `twitter:title` retained as `Sejeeswaran K | AI & Software Development Engineer`, and `jobTitle` retained as `AI & Software Development Engineer`.
+
+## 2026-12-10 — SEO Phase 4 Professional Identity Pages (`/about`, `/resume`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0) on retry after a transient Windows sandbox `EPERM` on `mkdir` (first run exited 1). Generated 12 static/SSG routes: `/` (`17 kB`, First Load JS `115 kB`), `/_not-found` (`869 B`), `/about` (`1.24 kB`), `/resume` (`1.24 kB`), 4 `/projects/[slug]` routes (`1.24 kB`), `/robots.txt`, and `/sitemap.xml`.
+- **Static HTML & Sitemap Inspection**: Verified `About | Sejeeswaran K` & `Resume | Sejeeswaran K` titles, canonicals (`/about`, `/resume`), `AboutPage`/`ProfilePage`/`BreadcrumbList` JSON-LD, `sejeeswaran@gmail.com`, PDF download link (`/Sejeeswarank_Resume.pdf`), bidirectional links across `/`, `/about`, `/resume`, `/projects/kctracker`, and all 7 URLs in `sitemap.xml`.
+- **Real-Browser Verification (`http://localhost:3102` via `next start -p 3102`, browser subagent)**: Verified desktop (`1280x800`) single-row Navbar (`Projects`, `Skills`, `About`, `Resume`, `Contact`), direct `200 OK` & client navigation to `/about` and `/resume`, PDF `download` attribute, `/resume` -> `/projects/kctracker` -> `/about` cross-links, mobile (`390x844`) hamburger menu & Footer without overflow, and zero app console errors (only expected local `404` on `/_vercel/insights/script.js`).
+
+## 2026-12-10 — SEO Title Update (`Sejeeswaran K | AI & Software Development Engineer`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 10 static/SSG routes).
+- **Static HTML & OG Verification**: Verified `<title>`, `og:title`, `twitter:title`, `og:image:alt` (`Sejeeswaran K | AI & Software Development Engineer`), JSON-LD `jobTitle` (`AI & Software Development Engineer`), and `public/og-portfolio.png` (`109,241` bytes).
+
+## 2026-12-10 — SEO Phase 3 Flagship Case Studies & Contact/Bio Alignment
+
+- **Repository Verification**: Inspected public GitHub READMEs, file trees, source code, and test results (`KCTracker` v2.0.0 7 bank parsers + security controls; `GeoFence` `detector.py`/`preprocessing.py`/`tracker.py`/`geofence.py`/`alerts.py`/`config.py`; `ChronoCare` `disease_registry.py`/`hybrid_logic.py`/`backend_test_results.txt` 80/80 pytest passing; `AgriChain` `AgriChainPolicy.sol`/`oracle-service/index.js`).
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0). Generated 10 static/SSG routes: `/` (`16.9 kB`, First Load JS `115 kB`), `/_not-found` (`869 B`), `/projects/agrichain`, `/projects/kctracker`, `/projects/chronocare-ai`, `/projects/geofence-vision` (`1.21 kB`), `/robots.txt`, and `/sitemap.xml`.
+- **Static HTML & Sitemap Inspection**: Verified `sejeeswaran@gmail.com` (and zero `sejeeswaran369@gmail.com`), restored Hero bio copy, all 5 URLs in `sitemap.xml`, unique `<title>` + `<link rel="canonical">`, `BreadcrumbList` + `SoftwareApplication`/`SoftwareSourceCode` JSON-LD, and `ChronoCare AI` Scope Notice.
+- **Real-Browser Verification (`http://localhost:3101` via `next start -p 3101`, browser subagent)**: Verified Hero bio, `mailto:sejeeswaran@gmail.com` links, metric chips, `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`, round-trip navigation (`← Back to All Projects` & top Navbar `Projects`), and zero app console/404 errors (only expected local 404 on `/_vercel/insights/script.js`).
+
+## 2026-12-10 — Hero Bio Polish
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, `/` static `16.1 kB`, First Load JS `103 kB`).
+- **Static HTML Verification (`index.html`)**: Confirmed updated Hero bio copy rendered in `.next/server/app/index.html`.
+
+## 2026-12-10 — Final Pre-Phase-3 Corrections & Real-Browser Skills QA
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0). Generated `/` (`16.1 kB`, First Load JS `103 kB`), `/_not-found` (`869 B`), `/robots.txt`, and `/sitemap.xml`.
+- **Static HTML Verification (`index.html`)**: Verified `<title>` (`Sejeeswaran K | Software, AI & Blockchain Developer`), Hero `<h1>` (`Sejeeswaran K | AI Software Engineer · Software Development Engineer`), data-derived stats (`8` Projects Built, `46` Technologies, `7.82` CGPA; no `8+` or `25+` in HTML), and `tabindex="0"` solely on the active `tabpanel`.
+- **Real-Browser Verification (`http://localhost:3100` via `next start -p 3100`, browser subagent)**:
+  - *Desktop (`1280x800`)*: Verified Hero `<h1>` + stats (`8`, `46`, `521` GitHub Contributions, `7.82` CGPA), `role="tablist"` (`aria-orientation="vertical"`), roving `tabindex`, `aria-selected`, non-empty `h3.sr-only` inside all 6 panels, and keyboard navigation (`ArrowDown` -> `frameworks`, `End` -> `ai`, `Home` -> `languages`, `ArrowUp` -> `ai`, `ArrowRight` -> `languages`, `ArrowLeft` -> `ai`).
+  - *Mobile (`390x844`)*: Verified mobile trigger (`aria-haspopup="listbox"`, `aria-controls="skills-mobile-listbox"`, initial `aria-expanded="false"`), keyboard open (`ArrowDown` / `Enter`), `Escape` closing with focus restored to trigger, and `ArrowDown` x4 + `Enter` selection of `Cloud & DevOps` updating chips (`AWS EC2/NACL`, `Docker`, `Vercel`, `Git`, `GitHub`, `Linux`, `Gunicorn`), closing `#skills-mobile-listbox`, and restoring focus to the mobile trigger.
+
+## 2026-12-10 — TASK-002 ESLint Setup & Phase 2 Final Audit
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0). Reported `✔ No ESLint warnings or errors` after resolving initial `@next/next/no-img-element` warnings in `Navbar.tsx` and `Skills.tsx` using `next/image`.
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0). Generated `/` (`14.2 kB`, First Load JS `101 kB`), `/_not-found` (`869 B`), `/robots.txt`, and `/sitemap.xml`.
+- **Rendered HTML & Asset Audit**:
+  - Verified `<title>`, `og:title`, `twitter:title`, `<h1>`, and JSON-LD `jobTitle` all match `Sejeeswaran K | Software, AI & Blockchain Developer`.
+  - Verified `og:description` reports `8 systems` (no `8+`) and `public/og-portfolio.png` (`109,294` bytes) displays verified counts (`8 Projects | 46 Technologies | B.E. CSE Class of 2027 (7.82 CGPA)`).
+  - Verified `Skills.tsx` SSR attributes (`aria-orientation="vertical"`, roving `tabIndex="0"`, `aria-haspopup="listbox"`). Note: live interactive browser DOM click/focus testing was not executed in a browser session.
+
+## 2026-12-10 — SEO Phase 2 Homepage Semantics & Full-DOM Skills
+
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0) after final `Skills.tsx` edit.
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0). Generated `/` (`13.5 kB`, First Load JS `100 kB`), `/_not-found` (`869 B`), `/robots.txt`, and `/sitemap.xml`.
+- **Static Output Inspection (`.next/server/app/index.html`)**: Verified heading outline (`1` `H1`, `4` `H2`s, `20` `H3`s, `1` `H4`), all 6 skill category panels present in initial SSR HTML (`FastAPI`, `YOLOv8`, `OpenCV`, `XGBoost`, `Supabase`, `PyTorch`, `AWS EC2/NACL`, `Solidity`), project taglines, `id` anchors, removal of weak copy phrases, and `1` image `<link rel="preload">` in `<head>`.
+- **`pnpm lint` (`next lint`)**: **SKIPPED** (ESLint not configured in repo; tracked under `TASK-002`).
+
+## 2026-12-10 — SEO Phase 1 Foundation
+
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0). Zero TypeScript errors across modified routes and components.
+- **`pnpm build` (`next build`) — Initial Attempt (with `app/opengraph-image.tsx`)**: **FAILED** (exit code 1) during `/opengraph-image` prerendering due to Next.js `14.2.0` `@vercel/og` Windows `fileURLToPath` bug (`ERR-20261210-001`).
+- **`pnpm build` (`next build`) — Final Attempt (with `public/og-portfolio.png`)**: **PASSED** (exit code 0). Generated static routes `/` (`12.5 kB`, First Load JS `99.4 kB`), `/_not-found` (`869 B`), `/robots.txt`, and `/sitemap.xml`.
+- **Static Output Inspection (`.next/server/app/`)**: Verified `<title>Sejeeswaran K | AI Software Engineer, Software Development Engineer</title>`, `<link rel="canonical" href="https://sejeeswarank.me"/>`, `og:image`/`twitter:image` (`https://sejeeswarank.me/og-portfolio.png`), valid `ProfilePage`/`Person` JSON-LD, updated Hero/Contact/Navbar text, `robots.txt.body`, and `sitemap.xml.body`.
+- **`pnpm lint` (`next lint`)**: **SKIPPED** (ESLint not configured in repo; tracked under `TASK-002`).
+
 ## 2026-12-03 — KCTracker Multi-Platform Downloads
 
 - **`pnpm build` (`next build`)**: **PASSED** (exit code 0). Compiled successfully, type-checked, and generated 4 static pages (`/` 12.5 kB, `/_not-found` 869 B).

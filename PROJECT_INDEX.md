@@ -8,6 +8,7 @@ Mandatory entry point for loading persistent project context.
 - [Current State](docs/context/CURRENT_STATE.md) — Verified status, active changes, and known gaps
 - [Architecture](docs/context/ARCHITECTURE.md) — App Router structure, components, and data model
 - [Development Setup](docs/context/DEVELOPMENT_SETUP.md) — Prerequisites, commands, and troubleshooting
+- [Profile Identity Kit](docs/context/PROFILE_IDENTITY_KIT.md) — GitHub and LinkedIn alignment copy linked to `sejeeswarank.me`
 
 ## Implementation & History
 

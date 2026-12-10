@@ -1,4 +1,5 @@
 # Test Strategy
 
-- **Type Checking & Production Build**: Run `pnpm build` (`next build`) to verify TypeScript compilation, Next.js App Router bundling, and static page generation.
-- **Linting**: Run `pnpm lint` once an ESLint config is present.
+- **Type Checking**: Run `pnpm exec tsc --noEmit` to verify strict TypeScript compilation across `app/`.
+- **Production Build**: Run `pnpm build` (`next build`) to verify Next.js App Router bundling and static page generation.
+- **Linting**: Run `pnpm lint` (`next lint --dir app --max-warnings 0`) using `.eslintrc.json` (`next/core-web-vitals`).

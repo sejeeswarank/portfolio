@@ -7,14 +7,19 @@ type Props = Readonly<{
   delay?: number // ms
   as?: keyof JSX.IntrinsicElements
   style?: CSSProperties
+  id?: string
 }>
 
-export default function AnimatedSection({ children, className = '', delay = 0, as: Tag = 'div', style }: Props) {
+export default function AnimatedSection({ children, className = '', delay = 0, as: Tag = 'div', style, id }: Props) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('visible')
+      return
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,7 +35,7 @@ export default function AnimatedSection({ children, className = '', delay = 0, a
 
   return (
     // @ts-expect-error dynamic tag
-    <Tag ref={ref} className={`fade-up ${className}`} style={style}>
+    <Tag ref={ref} id={id} className={`fade-up ${className}`} style={style}>
       {children}
     </Tag>
   )

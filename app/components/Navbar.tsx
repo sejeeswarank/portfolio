@@ -1,5 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -11,25 +13,30 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
-  const navLinks = ['Projects', 'Skills', 'Certifications']
+  const navLinks = [
+    { label: 'Projects', href: '/#projects' },
+    { label: 'Skills', href: '/#skills' },
+    { label: 'About', href: '/about' },
+    { label: 'Resume', href: '/resume' },
+  ]
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'nav-scrolled' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 md:h-22 flex items-center justify-between" style={{ height: '4rem' }}>
-        <a href="#hero" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
-          <img src="/logos/kctracker.png" alt="KCTracker Logo" className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover" />
+        <Link href="/#hero" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
+          <Image src="/logos/kctracker.png" alt="Sejeeswaran K logo" width={36} height={36} className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover" />
           <span className="font-serif text-xl md:text-2xl tracking-tight">Sejees<span className="text-[#1B4FD8]">waran </span>K</span>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-10 list-none">
+        <ul className="hidden md:flex items-center gap-7 lg:gap-9 list-none">
           {navLinks.map(item => (
-            <li key={item}>
-              <a href={`#${item.toLowerCase()}`} className="text-base font-medium text-[#4A4A4A] hover:text-[#1B4FD8] transition-colors duration-200">{item}</a>
+            <li key={item.label}>
+              <Link href={item.href} className="text-base font-medium text-[#4A4A4A] hover:text-[#1B4FD8] transition-colors duration-200">{item.label}</Link>
             </li>
           ))}
           <li>
-            <a href="#contact" className="text-base font-semibold bg-[#1B4FD8] text-white px-5 py-2.5 rounded-xl hover:bg-[#1440B8] transition-colors duration-200">Contact</a>
+            <Link href="/#contact" className="text-base font-semibold bg-[#1B4FD8] text-white px-5 py-2.5 rounded-xl hover:bg-[#1440B8] transition-colors duration-200">Contact</Link>
           </li>
         </ul>
 
@@ -42,20 +49,20 @@ export default function Navbar() {
       </div>
 
       {/* Mobile menu dropdown */}
-      <div className={`md:hidden transition-all duration-300 overflow-hidden ${menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'}`}
+      <div className={`md:hidden transition-all duration-300 overflow-hidden ${menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
         style={{ background: 'rgba(250,248,245,0.97)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E8E4DE' }}>
         <ul className="flex flex-col px-5 py-4 gap-1 list-none">
           {navLinks.map(item => (
-            <li key={item}>
-              <a href={`#${item.toLowerCase()}`}
+            <li key={item.label}>
+              <Link href={item.href}
                 className="block text-base font-medium text-[#4A4A4A] hover:text-[#1B4FD8] transition-colors py-3 border-b border-[#E8E4DE]"
-                onClick={() => setMenuOpen(false)}>{item}</a>
+                onClick={() => setMenuOpen(false)}>{item.label}</Link>
             </li>
           ))}
           <li className="pt-3">
-            <a href="#contact"
+            <Link href="/#contact"
               className="block text-center text-base font-semibold bg-[#1B4FD8] text-white px-5 py-3 rounded-xl hover:bg-[#1440B8] transition-colors"
-              onClick={() => setMenuOpen(false)}>Contact</a>
+              onClick={() => setMenuOpen(false)}>Contact</Link>
           </li>
         </ul>
       </div>

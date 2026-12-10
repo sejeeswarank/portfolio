@@ -1,3 +1,5 @@
+import { cloneElement } from 'react'
+
 type IconProps = { className?: string; size?: number }
 
 const icons: Record<string, (p: IconProps) => JSX.Element> = {
@@ -144,5 +146,5 @@ const icons: Record<string, (p: IconProps) => JSX.Element> = {
 export default function Icon({ name, className = '', size }: Readonly<{ name: string; className?: string; size?: number }>) {
   const IconComp = icons[name]
   if (!IconComp) return null
-  return <IconComp className={className} size={size} />
+  return cloneElement(IconComp({ className, size }), { 'aria-hidden': true })
 }

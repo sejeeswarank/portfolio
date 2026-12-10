@@ -1,21 +1,31 @@
 # Current State
 
-**Last Updated**: 2026-12-03
+**Last Updated**: 2026-12-10
 
 ## What Exists and Works
 
-- Single-page portfolio (`app/page.tsx`) composing `Navbar`, `Hero`, `Projects`, `Skills`, `Certifications`, and `Contact` components.
-- Structured project, skill, and certification data in `app/data.ts`.
-- Custom inline SVG icon registry in `app/components/Icons.tsx` (including `windows` and `android` platform icons).
-- KCTracker project card updated with platform-differentiated download buttons (`Win` for Windows `.exe` and `APK` for Android `.apk`) alongside the GitHub repository button.
+- Multi-route App Router portfolio (`/`, `/about`, `/resume`, and 4 SSG flagship case study routes under `/projects/[slug]`: `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`), sharing `Navbar`, `Footer`, and `profileData` (`app/data.ts`), plus `ProfilePage`/`AboutPage`/`Person`, `BreadcrumbList`, and `SoftwareApplication`/`SoftwareSourceCode` JSON-LD.
+- Unified profile, contact, and metadata baseline:
+  - Contact email (`sejeeswaran@gmail.com`) and shared `profileData` synchronized across `/`, `/about`, `/resume`, `Contact.tsx`, `Footer.tsx`, and JSON-LD.
+  - Homepage browser tab `<title>` is `Sejeeswaran K` (with `%s | Sejeeswaran K` on subpages), while `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` carry `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`).
+  - Hero `<h1>` uses `Sejeeswaran K | AI Software Engineer · Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards (`8` Projects Built, `46` Technologies) are derived from `app/data.ts` alongside `7.82` CGPA and live GitHub Contributions.
+- Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
+- Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
-## Uncommitted / Recent Changes
+## Recent Changes (2026-12-10 — Project Card Sizing & Metric Pill Cleanup)
 
-- `app/layout.tsx` (existing user modification present in git working tree)
-- `app/data.ts` (added `ProjectDownload` / `Project` types and `downloads` array for `kctracker`)
-- `app/components/Icons.tsx` (added `windows` and `android` SVG icons)
-- `app/components/Projects.tsx` (rendered platform-labeled download buttons on project cards and featured card)
+- Removed inline `metrics` pill badges from homepage cards in `app/components/Projects.tsx` (keeping them on `/projects/[slug]` case study pages).
+- Tightened homepage project grid card padding (`p-6 md:p-7`), logo size (`50px`), tag pills (`text-xs px-3 py-1`), and spacing for balanced medium card heights.
+
+## Recent Changes (2026-12-10 — SEO Phase 4 Identity Pages & Internal Linking)
+
+- Added `profileData` to `app/data.ts` and built `/about` (`app/about/page.tsx`) and `/resume` (`app/resume/page.tsx`).
+- Updated `Navbar.tsx`, `Footer.tsx`, `Contact.tsx`, `app/page.tsx`, `app/projects/[slug]/page.tsx`, and `app/sitemap.ts` with bidirectional cross-links and sitemap URLs.
+- Created `docs/context/PROFILE_IDENTITY_KIT.md` with copy-ready GitHub & LinkedIn alignment snippets.
 
 ## Known Limitations
 
-- `pnpm lint` (`next lint`) prompts interactively for initial ESLint configuration because no `.eslintrc.*` file is committed.
+- GitHub (`github.com/sejeeswarank`) and LinkedIn (`in/sejeeswarank`) must be updated externally by the user using [PROFILE_IDENTITY_KIT.md](PROFILE_IDENTITY_KIT.md).
+- [public/Sejeeswarank_Resume.pdf](../../public/Sejeeswarank_Resume.pdf) is a static PDF and was not edited; replace manually if its embedded email still shows the previous address.
+- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits deployment.
+- Legacy `portfolio_thumbnail.png` in the project root is superseded by `public/og-portfolio.png`.

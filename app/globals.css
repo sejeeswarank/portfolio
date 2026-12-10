@@ -80,3 +80,14 @@ body {
 .logo-img-dark {
   mix-blend-mode: screen;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .stat-num,
+  .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

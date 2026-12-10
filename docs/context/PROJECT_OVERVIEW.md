@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Personal developer portfolio for **Sejeeswaran K**, showcasing Blockchain, AI/ML, and Cloud Security projects, technical skills, certifications, and contact information.
+Personal developer portfolio (`https://sejeeswarank.me`) for **Sejeeswaran K** (Final-year B.E. CSE — Blockchain Technology, Class of 2027, CGPA `7.82`), showcasing AI/ML, Blockchain, Full-Stack, and Cloud Security systems for internship and 2027 full-time SDE / AI Software Engineer opportunities as well as developer/tool users.
 
 ## Technology Stack
 

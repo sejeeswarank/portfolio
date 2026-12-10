@@ -1,13 +1,19 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { projects, skillCategories } from '../data'
 import Icon from './Icons'
 
 const GITHUB_USERNAME = 'sejeeswarank'
 const CACHE_KEY = 'gh_contributions'
 
+const projectCount = String(projects.length)
+const uniqueSkillCount = String(
+  new Set(skillCategories.flatMap(category => category.skills.map(skill => skill.name))).size
+)
+
 const staticStats = [
-  { num: '8+', label: 'Projects Built' },
-  { num: '25+', label: 'Technologies' },
+  { num: projectCount, label: 'Projects Built' },
+  { num: uniqueSkillCount, label: 'Technologies' },
   { num: '7.82', label: 'CGPA' },
 ]
 
@@ -77,24 +83,25 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         <div className="max-w-4xl">
 
-          <h1 className="fade-up visible font-serif tracking-tight leading-[1.02] mb-4 md:mb-5" style={{ fontSize: 'clamp(2.2rem, 7vw, 6rem)', transitionDelay: '0.2s' }}>
-            Sejees<em className="text-[#1B4FD8] not-italic">waran</em> K
+          <h1 className="fade-up visible font-serif tracking-tight leading-[1.02] mb-4 md:mb-6" style={{ fontSize: 'clamp(2.2rem, 7vw, 6rem)', transitionDelay: '0.2s' }}>
+            Sejees<span className="text-[#1B4FD8]">waran</span> K
+            <span className="sr-only"> | </span>
+            <span className="block font-sans font-normal text-base md:text-lg text-[#4A4A4A] mt-4 md:mt-5 leading-normal tracking-tight">
+              AI Software Engineer · Software Development Engineer
+            </span>
           </h1>
-          <p className="fade-up visible text-base md:text-lg text-[#4A4A4A] mb-4 md:mb-6 tracking-tight" style={{ transitionDelay: '0.32s' }}>
-            Software Development Engineer · Blockchain · AI Builder
-          </p>
           <p className="fade-up visible text-sm md:text-base text-[#888] leading-relaxed max-w-2xl mb-8 md:mb-12" style={{ transitionDelay: '0.42s' }}>
-            Pre-Final year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology.
-            I build real world systems combining Blockchain, AIML, and Cloud Security, not just toy projects.
+            Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027).
+            I build real world systems combining AI/ML, Blockchain, and Cloud Security.
           </p>
           <div className="fade-up visible flex gap-3 md:gap-4 flex-wrap mb-8" style={{ transitionDelay: '0.52s' }}>
-            <a href="#projects" className="bg-[#1B4FD8] text-white px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:bg-[#1440B8] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#1B4FD8]/25 flex items-center gap-2">
-              View My Work <Icon name="arrowUpRight" size={16} />
+            <a href="#projects" aria-label="Explore AI, Blockchain, and Software Engineering projects" className="bg-[#1B4FD8] text-white px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:bg-[#1440B8] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#1B4FD8]/25 flex items-center gap-2">
+              Explore Projects <Icon name="arrowUpRight" size={16} />
             </a>
-            <a href="mailto:sejeeswaran369@gmail.com" className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+            <a href="mailto:sejeeswaran@gmail.com" aria-label="Email Sejeeswaran K" className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
               <Icon name="mail" size={16} /> Get in Touch
             </a>
-            <a href="/Sejeeswarank_Resume.pdf" download className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+            <a href="/Sejeeswarank_Resume.pdf" download aria-label="Download Sejeeswaran K Resume PDF" className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
               <Icon name="download" size={16} /> Resume
             </a>
           </div>
