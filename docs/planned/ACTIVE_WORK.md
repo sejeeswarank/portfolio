@@ -6,6 +6,7 @@
 
 ## Completed Tasks
 
+- **TASK-DOC-012**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the Navbar `/` logo link and hash-free homepage smooth scrolling — **VERIFIED** (2026-12-10).
 - **TASK-DOC-011**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering homepage project card medium sizing and metric pill removal — **VERIFIED** (2026-12-10).
 - **TASK-DOC-010**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) reflecting the homepage `<title>` update (`Sejeeswaran K`) — **VERIFIED** (2026-12-10).
 - **TASK-DOC-009**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering Phase 4 identity pages (`/about`, `/resume`), internal linking, `PROFILE_IDENTITY_KIT.md`, and live browser QA (`TASK-006`) — **VERIFIED** (2026-12-10).

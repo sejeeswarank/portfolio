@@ -12,6 +12,10 @@
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
+## Recent Changes (2026-12-10 — Hash-Free Navbar Smooth Scroll & Logo Link)
+
+- Updated `app/components/Navbar.tsx` so the brand logo points to `/` (instead of `/#hero`) and clicking `Projects`, `Skills`, or `Contact` on `/` smooth-scrolls via `scrollIntoView({ behavior: 'smooth' })` without adding `#` hashes to the address bar, while preserving `/#...` anchor navigation from `/about`, `/resume`, and `/projects/[slug]`.
+
 ## Recent Changes (2026-12-10 — Project Card Sizing & Metric Pill Cleanup)
 
 - Removed inline `metrics` pill badges from homepage cards in `app/components/Projects.tsx` (keeping them on `/projects/[slug]` case study pages).

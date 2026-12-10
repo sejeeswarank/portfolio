@@ -1,5 +1,12 @@
 # Verification Log
 
+## 2026-12-10 — Navbar Logo `/` & Hash-Free Homepage Smooth Scroll
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, 12 static/SSG routes).
+- **Static HTML Inspection** (`index.html`): Verified logo `href="/"` (no `/#hero`) and preserved `/#projects`, `/#skills`, `/#contact` fallback anchors.
+
 ## 2026-12-10 — Project Card Medium Sizing & Metric Pill Removal
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).

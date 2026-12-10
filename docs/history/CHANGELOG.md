@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- **Changed (Navbar Smooth Scroll)**: Updated `app/components/Navbar.tsx` logo link to `/` and added `usePathname()`-aware smooth scrolling for `Projects`, `Skills`, and `Contact` on `/` without appending `#` fragments to the URL, preserving `/#...` navigation on subpages.
 - **Changed (Project Card UI Polish)**: Removed metric pill badges from homepage project cards in `app/components/Projects.tsx` (retaining them on `/projects/[slug]` pages) and compacted grid card padding, logo size, tag pills, and spacing to medium height.
 - **Changed (Browser Tab `<title>`)**: Set `title.default` in `app/layout.tsx` to `'Sejeeswaran K'` for a clean homepage browser tab while preserving `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` as `Sejeeswaran K | AI & Software Development Engineer`.
 - **Added & Changed (SEO Phase 4 — `TASK-006`)**: Added shared `profileData` in `app/data.ts`, built static `/about` (`app/about/page.tsx`) and `/resume` (`app/resume/page.tsx`) pages with canonical metadata and JSON-LD, updated `Navbar.tsx`, `Footer.tsx`, `Contact.tsx`, `app/page.tsx`, and `app/projects/[slug]/page.tsx` with bidirectional links, added `/about` and `/resume` to `app/sitemap.ts`, and created `docs/context/PROFILE_IDENTITY_KIT.md` for GitHub/LinkedIn alignment.
