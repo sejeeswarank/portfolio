@@ -27,4 +27,5 @@ Mandatory entry point for loading persistent project context.
 - [Test Strategy](docs/testing/TEST_STRATEGY.md) — Build, lint, and verification approach
 - [Verification Log](docs/testing/VERIFICATION_LOG.md) — Executed checks and outcomes
 - [Bing Discoverability Investigation](docs/testing/2026-12-10-bing-discoverability-investigation.md) — Bingbot HTTP/DNS, redirect, `robots.txt`, and IndexNow diagnostic report
+- [Googlebot & Brave Crawlability Audit](docs/testing/2026-12-10-googlebot-brave-crawlability-audit.md) — Googlebot Desktop/Mobile access, headers, redirects, SSR HTML, and anchor verification
 - [Decisions Index](docs/decisions/INDEX.md) — Architecture decision records

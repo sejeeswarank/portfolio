@@ -12,6 +12,10 @@
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
+## Recent Changes (2026-12-10 — Brave Search & Googlebot Crawlability Audit, `TASK-013`)
+
+- Audited live `https://sejeeswarank.me` with Chrome, Googlebot Desktop, and Googlebot Mobile User-Agents (`audit_googlebot_brave.py`); confirmed zero technical crawlability issues (`200 OK` byte-identical HTML on all `7` routes, clean `/robots.txt` & `/sitemap.xml`, zero `noindex`/`X-Robots-Tag`, verified `www` -> apex `308` redirects, `0` missing `/` anchor IDs, and consistent `Sejeeswaran K` / `AI & Software Development Engineer` / `B.E. CSE (Blockchain Technology)` identity). No code modifications needed; see [2026-12-10-googlebot-brave-crawlability-audit.md](../testing/2026-12-10-googlebot-brave-crawlability-audit.md).
+
 ## Recent Changes (2026-12-10 — Bing Discoverability Investigation & Fixes, `TASK-012`)
 
 - Audited live `sejeeswarank.me` DNS (`Namecheap -> Vercel`), redirects, Bingbot vs Chrome responses (`200 OK`, identical HTML across all `7` routes), internal links, SSR content, and IndexNow status; documented full evidence in [2026-12-10-bing-discoverability-investigation.md](../testing/2026-12-10-bing-discoverability-investigation.md).
@@ -58,7 +62,7 @@
 
 - GitHub (`github.com/sejeeswarank`) and LinkedIn (`in/sejeeswarank`) must be updated externally by the user using [PROFILE_IDENTITY_KIT.md](PROFILE_IDENTITY_KIT.md).
 - [public/Sejeeswarank_Resume.pdf](../../public/Sejeeswarank_Resume.pdf) is a static PDF and was not edited; replace manually if its embedded email still shows the previous address.
-- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits search engine confirmation and authenticated dashboard access; Vercel server logs (`vercel logs` / MCP), live Bing Webmaster Tools Crawl/Indexing reports, and real visitor Bingbot IPs could not be inspected from this session due to expired/missing Vercel and BWT credentials.
+- Phase 5 (`TASK-007` — Google Search Console, Bing Webmaster Tools, CWV, and Vercel Analytics review) awaits search engine confirmation and authenticated dashboard access; Google Search Console Coverage/Inspection, Vercel Firewall/Logs (`vercel logs` / MCP), and Bing Webmaster Tools Crawl reports could not be accessed directly from this workspace.
 - `/favicon.ico` returns `404` (`12,494` B HTML) when probed directly without using `<link rel="icon" href="/logos/kctracker.png">`.
 - Semrush MCP is not connected in the workspace tooling environment, preventing live Semrush Site Audit runs from this session.
 - Legacy `portfolio_thumbnail.png` in the project root is superseded by `public/og-portfolio.png`.

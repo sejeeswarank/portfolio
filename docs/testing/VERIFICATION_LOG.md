@@ -1,5 +1,12 @@
 # Verification Log
 
+## 2026-12-10 — Brave Search & Googlebot Crawlability Audit (`TASK-013`)
+
+- **Live Googlebot & Redirect Audit (`audit_googlebot_brave.py`)**: Verified `200 OK` byte-identical SSR HTML across Desktop Chrome, `Googlebot/2.1` Desktop, and `Googlebot/2.1` Smartphone (`Nexus 5X`) on all `7` canonical URLs (`/`, `/about`, `/resume`, and `4` `/projects/*` routes), clean `/robots.txt` (`Allow: /`), clean `/sitemap.xml` (`7` URLs), `index, follow` + `max-image-preview:large, max-snippet:-1` meta directives, zero `X-Robots-Tag` blocks, permanent `308` redirects (`http://` -> `https://`, `https://www` -> apex, trailing slash -> non-slash, `http://www` -> `https://www` -> `apex`), all `8` projects + `6` skill categories in SSR HTML (`547–783` words per route), `0` missing fragment anchor IDs on `/` across `12` referenced anchors, Googlebot rDNS/fDNS check on `66.249.66.1` (`crawl-66-249-66-1.googlebot.com`), and consistent `Sejeeswaran K` / `AI & Software Development Engineer` / `B.E. CSE (Blockchain Technology)` (`2027`) homepage identity. **Access limitation**: Google Search Console and Vercel Edge logs/firewall dashboard could not be accessed from this workspace.
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code 0, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code 0).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code 0, `12` static/SSG routes compiled).
+
 ## 2026-12-10 — Bing Discoverability Investigation & Fixes (`TASK-012`, Commit `f52f697`)
 
 - **Diagnostic Probes (`diagnose_bing.py`, `diagnose_bing_part2.py`, `Resolve-DnsName`, Bingbot DNS check)**: Verified `Namecheap` NS -> `Vercel Edge` (`216.198.79.1`, `bom1`), byte-identical `200 OK` HTML across Chrome / BingModern / BingClassic on all `7` canonical routes (`0` blocks/challenges/`noindex`), clean internal links, pre-fix `www.sejeeswarank.me` `200 OK` duplicate host, missing IndexNow setup, and `/favicon.ico` `404`. Verified PTR+A Bingbot DNS check on `157.55.39.1` (`msnbot-157-55-39-1.search.msn.com`). Vercel logs and BWT dashboard could not be accessed due to missing Vercel CLI/MCP auth and external BWT auth.
