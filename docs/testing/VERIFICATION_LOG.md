@@ -1,5 +1,13 @@
 # Verification Log
 
+## 2026-12-11 — Project Count Update (`8` to `10+`, `TASK-014`, Commit `88e5724`)
+
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code `0`, `✔ No ESLint warnings or errors`).
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code `0`).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code `0`, `12` static/SSG routes compiled; `/` `10.6 kB`, First Load JS `109 kB`; `/about` `1.42 kB`).
+- **Compiled HTML & OG Asset Verification (`.next/server/app/index.html`, `.next/server/app/about.html`, `public/og-portfolio.png`)**: Confirmed `10+` `Projects Built`, `46` `Technologies`, and `7.82` `CGPA` rendered in `/`, `Browse Featured Projects` (and zero `Browse All 8 Projects`) rendered in `/about`, and `public/og-portfolio.png` (`110,968` bytes, `1200x630`) displaying `10+ Projects  |  46 Technologies  |  B.E. CSE Class of 2027 (7.82 CGPA)`.
+- **Live Production Verification (`https://sejeeswarank.me`, Commit `88e5724`)**: Verified `HTTP 200` across all `7` canonical routes (`/`, `/about`, `/resume`, `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`), live `/` rendering `10+` `Projects Built` (`180,013` bytes), live `/about` rendering `Browse Featured Projects` (`56,476` bytes, zero `Browse All 8 Projects`), and live `/og-portfolio.png` (`200`, `110,968` bytes).
+
 ## 2026-12-10 — Brave Search & Googlebot Crawlability Audit (`TASK-013`)
 
 - **Live Googlebot & Redirect Audit (`audit_googlebot_brave.py`)**: Verified `200 OK` byte-identical SSR HTML across Desktop Chrome, `Googlebot/2.1` Desktop, and `Googlebot/2.1` Smartphone (`Nexus 5X`) on all `7` canonical URLs (`/`, `/about`, `/resume`, and `4` `/projects/*` routes), clean `/robots.txt` (`Allow: /`), clean `/sitemap.xml` (`7` URLs), `index, follow` + `max-image-preview:large, max-snippet:-1` meta directives, zero `X-Robots-Tag` blocks, permanent `308` redirects (`http://` -> `https://`, `https://www` -> apex, trailing slash -> non-slash, `http://www` -> `https://www` -> `apex`), all `8` projects + `6` skill categories in SSR HTML (`547–783` words per route), `0` missing fragment anchor IDs on `/` across `12` referenced anchors, Googlebot rDNS/fDNS check on `66.249.66.1` (`crawl-66-249-66-1.googlebot.com`), and consistent `Sejeeswaran K` / `AI & Software Development Engineer` / `B.E. CSE (Blockchain Technology)` (`2027`) homepage identity. **Access limitation**: Google Search Console and Vercel Edge logs/firewall dashboard could not be accessed from this workspace.

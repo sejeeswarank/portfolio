@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+
+- **Changed & Verified (Project Count Update — `TASK-014`, Commit `88e5724`)**: Updated Hero `Projects Built` stat from `8` to `10+` (`app/components/Hero.tsx`), regenerated `public/og-portfolio.png` (`10+ Projects  |  46 Technologies  |  B.E. CSE Class of 2027 (7.82 CGPA)`), and updated the `/about` projects button text from `Browse All 8 Projects` to `Browse Featured Projects` (`app/about/page.tsx`); verified with `pnpm lint`, `tsc --noEmit`, `pnpm build`, compiled HTML inspection, and live `https://sejeeswarank.me` checks across all `7` routes.
+
 ## 2026-12-10
 
 - **Verified (Googlebot & Brave Crawlability Audit — `TASK-013`)**: Audited live `https://sejeeswarank.me` under Desktop Chrome, Googlebot Desktop, and Googlebot Smartphone User-Agents; confirmed `200 OK` byte-identical SSR HTML across all `7` routes, zero `noindex`/`X-Robots-Tag`, clean `robots.txt`/`sitemap.xml`, permanent `www` redirect (`308`), `0` missing homepage fragment IDs, and consistent `Sejeeswaran K` / `AI & Software Development Engineer` / `B.E. CSE (Blockchain Technology)` (`2027`) homepage identity ([2026-12-10-googlebot-brave-crawlability-audit.md](../testing/2026-12-10-googlebot-brave-crawlability-audit.md)).

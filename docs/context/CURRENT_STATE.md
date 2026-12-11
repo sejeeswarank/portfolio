@@ -1,6 +1,6 @@
 # Current State
 
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-11
 
 ## What Exists and Works
 
@@ -8,9 +8,16 @@
 - Unified profile, contact, and metadata baseline:
   - Contact email (`sejeeswaran@gmail.com`) and shared `profileData` synchronized across `/`, `/about`, `/resume`, `Contact.tsx`, `Footer.tsx`, and JSON-LD.
   - SEO `<title>`, `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` use `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`). Indexable subpages (`/about`, `/resume`, and `/projects/[slug]`) set `title: { absolute: ... }` (`34`–`52` chars) and grounded `128`–`148` char meta descriptions synchronized with `openGraph` and `twitter` metadata.
-  - Hero `<h1>` uses `Sejeeswaran K | AI & Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards (`8` Projects Built, `46` Technologies) are derived from `app/data.ts` alongside `7.82` CGPA and live GitHub Contributions.
+  - Hero `<h1>` uses `Sejeeswaran K | AI & Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards render `10+` Projects Built (`app/components/Hero.tsx`) and `46` Technologies (derived from `app/data.ts`) alongside `7.82` CGPA and live GitHub Contributions.
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
+
+## Recent Changes (2026-12-11 — Project Count Update to `10+`, `TASK-014`)
+
+- Updated Hero `Projects Built` stat from `8` (`String(projects.length)`) to `'10+'` in `app/components/Hero.tsx` (removing the unused `projects` import).
+- Regenerated `public/og-portfolio.png` (`1200x630`, `110,968` bytes) to display `10+ Projects  |  46 Technologies  |  B.E. CSE Class of 2027 (7.82 CGPA)`.
+- Updated the `/#projects` CTA label in `app/about/page.tsx` from `Browse All 8 Projects` to `Browse Featured Projects` so `/about` stays aligned with `10+` total projects while accurately describing the `8` showcased projects in `app/data.ts`.
+- Verified locally with `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build` (`12` routes), `.next/server/app/*.html` inspection, and visual check of `public/og-portfolio.png`; pushed commit `88e5724` to `origin/main` and verified live `HTTP 200` across all `7` routes, `10+` `Projects Built` on `/`, `Browse Featured Projects` on `/about`, and `/og-portfolio.png` (`110,968` bytes) on `https://sejeeswarank.me`.
 
 ## Recent Changes (2026-12-10 — Brave Search & Googlebot Crawlability Audit, `TASK-013`)
 
