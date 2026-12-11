@@ -142,7 +142,7 @@ export default function AboutPage() {
                 href="/#projects"
                 className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 py-2.5 rounded-xl hover:border-[#1A1A1A] transition-colors"
               >
-                Browse All 8 Projects
+                Browse Featured Projects
               </Link>
               <a
                 href={profileData.githubUrl}

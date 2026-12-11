@@ -1,12 +1,12 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { profileData, projects, skillCategories } from '../data'
+import { profileData, skillCategories } from '../data'
 import Icon from './Icons'
 
 const GITHUB_USERNAME = 'sejeeswarank'
 const CACHE_KEY = 'gh_contributions'
 
-const projectCount = String(projects.length)
+const projectCount = '10+'
 const uniqueSkillCount = String(
   new Set(skillCategories.flatMap(category => category.skills.map(skill => skill.name))).size
 )
