@@ -3,6 +3,7 @@ import { useState, useEffect, type MouseEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { SITE_CONFIG } from '@/config/site'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -26,13 +27,6 @@ export default function Navbar() {
     }
   }
 
-  const navLinks = [
-    { label: 'Projects', href: '/#projects', sectionId: 'projects' },
-    { label: 'Skills', href: '/#skills', sectionId: 'skills' },
-    { label: 'About', href: '/about' },
-    { label: 'Resume', href: '/resume' },
-  ]
-
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'nav-scrolled' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 md:h-22 flex items-center justify-between" style={{ height: '4rem' }}>
@@ -47,13 +41,13 @@ export default function Navbar() {
             }
           }}
         >
-          <Image src="/logos/kctracker.png" alt="Sejeeswaran K logo" width={36} height={36} className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover" />
+          <Image src={SITE_CONFIG.logoUrl} alt={SITE_CONFIG.logoAlt} width={36} height={36} className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover" />
           <span className="font-serif text-xl md:text-2xl tracking-tight">Sejees<span className="text-[#1B4FD8]">waran </span>K</span>
         </Link>
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-7 lg:gap-9 list-none">
-          {navLinks.map(item => (
+          {SITE_CONFIG.navLinks.map(item => (
             <li key={item.label}>
               <Link
                 href={item.href}
@@ -66,11 +60,11 @@ export default function Navbar() {
           ))}
           <li>
             <Link
-              href="/#contact"
-              onClick={e => handleSectionClick(e, 'contact')}
+              href={SITE_CONFIG.ctaLink.href}
+              onClick={e => handleSectionClick(e, SITE_CONFIG.ctaLink.sectionId)}
               className="text-base font-semibold bg-[#1B4FD8] text-white px-5 py-2.5 rounded-xl hover:bg-[#1440B8] transition-colors duration-200"
             >
-              Contact
+              {SITE_CONFIG.ctaLink.label}
             </Link>
           </li>
         </ul>
@@ -87,7 +81,7 @@ export default function Navbar() {
       <div className={`md:hidden transition-all duration-300 overflow-hidden ${menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
         style={{ background: 'rgba(250,248,245,0.97)', backdropFilter: 'blur(12px)', borderTop: '1px solid #E8E4DE' }}>
         <ul className="flex flex-col px-5 py-4 gap-1 list-none">
-          {navLinks.map(item => (
+          {SITE_CONFIG.navLinks.map(item => (
             <li key={item.label}>
               <Link href={item.href}
                 className="block text-base font-medium text-[#4A4A4A] hover:text-[#1B4FD8] transition-colors py-3 border-b border-[#E8E4DE]"
@@ -95,9 +89,9 @@ export default function Navbar() {
             </li>
           ))}
           <li className="pt-3">
-            <Link href="/#contact"
+            <Link href={SITE_CONFIG.ctaLink.href}
               className="block text-center text-base font-semibold bg-[#1B4FD8] text-white px-5 py-3 rounded-xl hover:bg-[#1440B8] transition-colors"
-              onClick={e => handleSectionClick(e, 'contact')}>Contact</Link>
+              onClick={e => handleSectionClick(e, SITE_CONFIG.ctaLink.sectionId)}>{SITE_CONFIG.ctaLink.label}</Link>
           </li>
         </ul>
       </div>

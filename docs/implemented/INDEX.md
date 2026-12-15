@@ -12,3 +12,4 @@
 - [2026-12-10 — Professional Title Standardization (`AI & Software Development Engineer`, `TASK-011`)](2026-12-10-title-standardization.md)
 - [2026-12-10 — Bing Discoverability Fixes (`www` Redirect, Clean `robots.txt`, IndexNow Key, `TASK-012`)](2026-12-10-bing-discoverability-fixes.md)
 - [2026-12-11 — Project Count Update (`8` to `10+`, `TASK-014`)](2026-12-11-project-count-10-plus.md)
+- [2026-12-15 — Centralized Config Folder (`config/`, `TASK-015`)](2026-12-15-centralized-config-folder.md)

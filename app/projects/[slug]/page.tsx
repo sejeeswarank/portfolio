@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { buildProjectJsonLd, buildProjectMetadata } from '@/config/seo'
+import { SITE_CONFIG } from '@/config/site'
 import { getCaseStudyProjects, getProjectByCaseStudySlug } from '../../data'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
@@ -21,39 +23,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = getProjectByCaseStudySlug(params.slug)
   if (!project) return {}
 
-  const { seoTitle, seoDescription, slug } = project.caseStudy
-  const canonicalUrl = `https://sejeeswarank.me/projects/${slug}`
-
-  return {
-    title: {
-      absolute: seoTitle,
-    },
-    description: seoDescription,
-    alternates: {
-      canonical: `/projects/${slug}`,
-    },
-    openGraph: {
-      title: seoTitle,
-      description: seoDescription,
-      url: canonicalUrl,
-      siteName: 'Sejeeswaran K Portfolio',
-      type: 'article',
-      images: [
-        {
-          url: '/og-portfolio.png',
-          width: 1200,
-          height: 630,
-          alt: seoTitle,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: seoTitle,
-      description: seoDescription,
-      images: ['/og-portfolio.png'],
-    },
-  }
+  return buildProjectMetadata(project.caseStudy.slug)
 }
 
 export default function ProjectCaseStudyPage({ params }: Props) {
@@ -65,65 +35,15 @@ export default function ProjectCaseStudyPage({ params }: Props) {
     .map(slug => getProjectByCaseStudySlug(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
 
-  const canonicalUrl = `https://sejeeswarank.me/projects/${caseStudy.slug}`
-
-  const structuredData = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Portfolio',
-          item: 'https://sejeeswarank.me',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Projects',
-          item: 'https://sejeeswarank.me/#projects',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: project.name,
-          item: canonicalUrl,
-        },
-      ],
-    },
-    project.downloads?.length
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: project.name,
-          applicationCategory: 'FinanceApplication',
-          operatingSystem: 'Windows 10/11, Android',
-          softwareVersion: '2.0.0',
-          description: caseStudy.overview,
-          url: canonicalUrl,
-          downloadUrl: project.downloads[0]?.url,
-          author: {
-            '@type': 'Person',
-            name: 'Sejeeswaran K',
-            url: 'https://sejeeswarank.me',
-          },
-        }
-      : {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareSourceCode',
-          name: project.name,
-          description: caseStudy.overview,
-          url: canonicalUrl,
-          codeRepository: project.githubUrl,
-          programmingLanguage: project.tags,
-          author: {
-            '@type': 'Person',
-            name: 'Sejeeswaran K',
-            url: 'https://sejeeswarank.me',
-          },
-        },
-  ]
+  const structuredData = buildProjectJsonLd({
+    id: project.id,
+    name: project.name,
+    slug: caseStudy.slug,
+    overview: caseStudy.overview,
+    githubUrl: project.githubUrl,
+    tags: project.tags,
+    downloads: project.downloads,
+  })
 
   return (
     <>
@@ -389,7 +309,7 @@ export default function ProjectCaseStudyPage({ params }: Props) {
               <div>
                 <h3 className="font-serif text-2xl mb-1">Interested in the engineering behind {project.name}?</h3>
                 <p className="text-sm text-white/60">
-                  Final-year B.E. CSE (Class of 2027) open to internships and 2027 SDE / AI roles.
+                  Final-year B.E. CSE (Class of {SITE_CONFIG.graduationYear}) open to internships and {SITE_CONFIG.graduationYear} SDE / AI roles.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">

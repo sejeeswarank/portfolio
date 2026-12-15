@@ -1,14 +1,10 @@
-export type ProjectDownload = {
-  platform: 'windows' | 'android'
-  label: string
-  title: string
-  url: string
-}
+import { KCTRACKER_DOWNLOADS, RELEASES, type ReleaseDownloadItem } from '@/config/releases'
+import { SITE_CONFIG } from '@/config/site'
+
+export type ProjectDownload = ReleaseDownloadItem
 
 export type ProjectCaseStudy = {
   slug: string
-  seoTitle: string
-  seoDescription: string
   role: string
   repoName: string
   overview: string
@@ -63,9 +59,6 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       slug: 'agrichain',
-      seoTitle: 'AgriChain | Blockchain Crop Insurance',
-      seoDescription:
-        'Explore AgriChain, a decentralized parametric crop insurance dApp pairing Ethereum Solidity smart contracts with a signed Open-Meteo weather oracle.',
       role: 'Smart Contract, Oracle & Full-Stack Engineer',
       repoName: 'sejeeswarank/AgriChain',
       overview:
@@ -132,31 +125,15 @@ export const projects: Project[] = [
     tagline: 'Offline Indian Bank Statement Ledger System',
     desc: 'Auto-detects Indian banks and converts raw PDF, CSV, and Excel statements into structured financial ledgers through a 10-phase normalization pipeline. Uses Fernet-encrypted password storage and runs fully offline.',
     tags: ['Python', 'Flask', 'SQLite', 'pandas', 'pdfplumber', 'Fernet', 'Chart.js'],
-    downloads: [
-      {
-        platform: 'windows',
-        label: 'Win',
-        title: 'Download for Windows (.exe)',
-        url: 'https://github.com/sejeeswarank/KCTracker/releases/download/v2.0.0/KCTracker.Setup.exe',
-      },
-      {
-        platform: 'android',
-        label: 'APK',
-        title: 'Download for Android (.apk)',
-        url: 'https://github.com/sejeeswarank/KCTracker-Andriod/releases/download/v1.0.0/KC.Tracker.apk',
-      },
-    ],
+    downloads: KCTRACKER_DOWNLOADS,
     githubUrl: 'https://github.com/sejeeswarank/KCTracker',
     metrics: ['7 Bank Parsers', 'AES-256 + PBKDF2 (600K)', '100% Offline Multi-User'],
     caseStudy: {
       slug: 'kctracker',
-      seoTitle: 'KCTracker | Bank Statement & Ledger Management',
-      seoDescription:
-        'Explore KCTracker, an offline-first application for bank statement parsing, transaction management and personal financial ledger tracking.',
       role: 'Full-Stack & Product Engineer',
       repoName: 'sejeeswarank/KCTracker',
       overview:
-        'KCTracker (v2.0.0) is a self-hosted, offline personal and small-business banking ledger that converts raw PDF, CSV, and Excel bank statements into a searchable double-entry financial dashboard—shipping as a Windows desktop installer (.exe) and Android companion build (.apk).',
+        `KCTracker (v${RELEASES.kctracker.windows.version}) is a self-hosted, offline personal and small-business banking ledger that converts raw PDF, CSV, and Excel bank statements into a searchable double-entry financial dashboard—shipping as a Windows desktop installer (.exe) and Android companion build (.apk).`,
       problem:
         'Indian bank statements vary widely in column headers, date formats, password protection, and noisy UPI/NEFT narrations, forcing individuals and small businesses to rely on manual spreadsheets or cloud finance apps that upload sensitive financial records.',
       architectureTitle: 'Offline Ingestion, Normalization & Encrypted Ledger Pipeline',
@@ -201,11 +178,11 @@ export const projects: Project[] = [
         '100% offline execution with zero external telemetry or cloud dependency.',
       ],
       verification: [
-        'Shipped Windows 10/11 64-bit installer release (v2.0.0, KCTracker.Setup.exe, ~60–65 MB) and Android APK release (v1.0.0, KC.Tracker.apk).',
+        `Shipped Windows 10/11 64-bit installer release (v${RELEASES.kctracker.windows.version}, KCTracker.Setup.exe, ~60–65 MB) and Android APK release (v${RELEASES.kctracker.android.version}, KC.Tracker.apk).`,
         'Architecture, supported bank list (7 built-in parsers), security controls, and backup specification verified against the public repository documentation.',
       ],
       limitations: [
-        'Built-in parser support in v2.0.0 covers 7 documented Indian banks (HDFC, BOB, IOB, Indian Bank, KVB, Canara Bank, SBI); statements from unlisted banks require future parser additions.',
+        `Built-in parser support in v${RELEASES.kctracker.windows.version} covers 7 documented Indian banks (HDFC, BOB, IOB, Indian Bank, KVB, Canara Bank, SBI); statements from unlisted banks require future parser additions.`,
         'Desktop installer targets Windows 10/11 (64-bit) with ~60–65 MB disk footprint; mobile distribution is provided separately as an Android APK.',
       ],
       relatedSlugs: ['geofence-vision', 'chronocare-ai', 'agrichain'],
@@ -246,9 +223,6 @@ export const projects: Project[] = [
     metrics: ['4 Disease Models', '80/80 Pytest Passing', 'Hybrid Rules + ML'],
     caseStudy: {
       slug: 'chronocare-ai',
-      seoTitle: 'ChronoCare AI | Healthcare Project',
-      seoDescription:
-        'Explore ChronoCare AI, a hybrid ML and rule-engine healthcare prototype spanning four chronic disease models, Flask APIs, React, and PDF reports.',
       role: 'ML & Full-Stack Software Engineer',
       repoName: 'sejeeswarank/ChronoCare',
       overview:
@@ -342,13 +316,10 @@ export const projects: Project[] = [
     metrics: ['9 COCO Classes', 'LAB CLAHE + Centroid', '2.0s Alert Cooldown'],
     caseStudy: {
       slug: 'geofence-vision',
-      seoTitle: 'GeoFence Vision | AI & Geospatial Project',
-      seoDescription:
-        'Explore GeoFence Vision, a real-time FastAPI, OpenCV, and YOLOv8 surveillance workspace with centroid tracking and Shapely polygon geo-fencing.',
       role: 'Computer Vision & Backend Engineer',
       repoName: 'sejeeswarank/GeoFence',
       overview:
-        'GeoFence Vision (v3.0.0) is a real-time FastAPI, OpenCV, and YOLOv8 surveillance workspace that detects targeted humans and animals across webcam, RTSP IP, or mobile camera streams, assigns persistent tracking IDs, and fires state-transition alerts when subjects cross custom Shapely polygon zones.',
+        `GeoFence Vision (v${RELEASES.geofence.version}) is a real-time FastAPI, OpenCV, and YOLOv8 surveillance workspace that detects targeted humans and animals across webcam, RTSP IP, or mobile camera streams, assigns persistent tracking IDs, and fires state-transition alerts when subjects cross custom Shapely polygon zones.`,
       problem:
         'Naive camera object detectors spam duplicate alerts on every frame, misfire on irrelevant background classes, distort colors during naive brightness boosting, and misclassify targets standing on zone boundaries.',
       architectureTitle: '6-Stage Vision Detection, Tracking & Polygon Alert Pipeline',
@@ -547,28 +518,28 @@ export const certifications = [
 ]
 
 export const profileData = {
-  name: 'Sejeeswaran K',
-  handle: 'sejeeswarank',
-  siteUrl: 'https://sejeeswarank.me',
-  email: 'sejeeswaran@gmail.com',
-  phone: '+91 8111010133',
-  location: 'Tamil Nadu, India',
-  githubUrl: 'https://github.com/sejeeswarank',
-  linkedinUrl: 'https://www.linkedin.com/in/sejeeswarank',
-  resumePdfUrl: '/Sejeeswarank_Resume.pdf',
-  roleLine: 'AI & Software Development Engineer',
-  seoJobTitle: 'AI & Software Development Engineer',
+  name: SITE_CONFIG.name,
+  handle: SITE_CONFIG.handle,
+  siteUrl: SITE_CONFIG.url,
+  email: SITE_CONFIG.email,
+  phone: SITE_CONFIG.phone,
+  location: SITE_CONFIG.location,
+  githubUrl: SITE_CONFIG.githubUrl,
+  linkedinUrl: SITE_CONFIG.linkedinUrl,
+  resumePdfUrl: SITE_CONFIG.resumePdfUrl,
+  roleLine: SITE_CONFIG.roleLine,
+  seoJobTitle: SITE_CONFIG.seoJobTitle,
   availability:
     'Final-year B.E. CSE (Blockchain Technology, Class of 2027) — open to internships and 2027 full-time AI & Software Development Engineer roles.',
   summary:
     'Final-year B.E. Computer Science and Engineering (Blockchain Technology) student at Sathyabama Institute of Science and Technology, graduating in 2027, building full-stack, cloud-deployed applications with interactive dashboard UIs, real-time data pipelines, and relational + NoSQL data design across AI/ML, Blockchain, and Cloud Security.',
   education: [
     {
-      institution: 'Sathyabama Institute of Science and Technology',
-      location: 'Tamil Nadu, India',
+      institution: SITE_CONFIG.institution,
+      location: SITE_CONFIG.location,
       degree: 'B.E. Computer Science and Engineering (Blockchain Technology)',
-      period: '2023 – 2027',
-      grade: 'CGPA: 7.82',
+      period: `2023 – ${SITE_CONFIG.graduationYear}`,
+      grade: `CGPA: ${SITE_CONFIG.cgpa}`,
     },
     {
       institution: 'SRV Innovative Public School',

@@ -1,20 +1,19 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { profileData, skillCategories } from '../data'
+import { SITE_CONFIG } from '@/config/site'
+import { skillCategories } from '../data'
 import Icon from './Icons'
 
-const GITHUB_USERNAME = 'sejeeswarank'
 const CACHE_KEY = 'gh_contributions'
 
-const projectCount = '10+'
 const uniqueSkillCount = String(
   new Set(skillCategories.flatMap(category => category.skills.map(skill => skill.name))).size
 )
 
 const staticStats = [
-  { num: projectCount, label: 'Projects Built' },
+  { num: SITE_CONFIG.projectCountDisplay, label: 'Projects Built' },
   { num: uniqueSkillCount, label: 'Technologies' },
-  { num: '7.82', label: 'CGPA' },
+  { num: SITE_CONFIG.cgpa, label: 'CGPA' },
 ]
 
 export default function Hero() {
@@ -29,7 +28,7 @@ export default function Hero() {
     async function fetchContributions() {
       try {
         const res = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`
+          `https://github-contributions-api.jogruber.de/v4/${SITE_CONFIG.githubUsername}`
         )
         if (!res.ok) throw new Error('failed')
         const data = await res.json()
@@ -87,21 +86,21 @@ export default function Hero() {
             Sejees<span className="text-[#1B4FD8]">waran</span> K
             <span className="sr-only"> | </span>
             <span className="block font-sans font-normal text-base md:text-lg text-[#4A4A4A] mt-4 md:mt-5 leading-normal tracking-tight">
-              {profileData.seoJobTitle}
+              {SITE_CONFIG.seoJobTitle}
             </span>
           </h1>
           <p className="fade-up visible text-sm md:text-base text-[#888] leading-relaxed max-w-2xl mb-8 md:mb-12" style={{ transitionDelay: '0.42s' }}>
-            Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027).
+            Final-year B.E. CSE (Blockchain Technology) student at {SITE_CONFIG.institution} (Class of {SITE_CONFIG.graduationYear}).
             I build real world systems combining AI/ML, Blockchain, and Cloud Security.
           </p>
           <div className="fade-up visible flex gap-3 md:gap-4 flex-wrap mb-8" style={{ transitionDelay: '0.52s' }}>
             <a href="#projects" aria-label="Explore AI, Blockchain, and Software Engineering projects" className="bg-[#1B4FD8] text-white px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:bg-[#1440B8] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#1B4FD8]/25 flex items-center gap-2">
               Explore Projects <Icon name="arrowUpRight" size={16} />
             </a>
-            <a href="mailto:sejeeswaran@gmail.com" aria-label="Email Sejeeswaran K" className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+            <a href={`mailto:${SITE_CONFIG.email}`} aria-label={`Email ${SITE_CONFIG.name}`} className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
               <Icon name="mail" size={16} /> Get in Touch
             </a>
-            <a href="/Sejeeswarank_Resume.pdf" download aria-label="Download Sejeeswaran K Resume PDF" className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+            <a href={SITE_CONFIG.resumePdfUrl} download aria-label={`Download ${SITE_CONFIG.name} Resume PDF`} className="border-2 border-[#E8E4DE] text-[#1A1A1A] px-5 md:px-7 py-3 md:py-3.5 rounded-xl font-semibold text-sm md:text-base hover:border-[#1A1A1A] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
               <Icon name="download" size={16} /> Resume
             </a>
           </div>

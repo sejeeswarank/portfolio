@@ -1,16 +1,22 @@
 # Current State
 
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-15
 
 ## What Exists and Works
 
-- Multi-route App Router portfolio (`/`, `/about`, `/resume`, and 4 SSG flagship case study routes under `/projects/[slug]`: `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`), sharing `Navbar`, `Footer`, and `profileData` (`app/data.ts`), plus `ProfilePage`/`AboutPage`/`Person`, `BreadcrumbList`, and `SoftwareApplication`/`SoftwareSourceCode` JSON-LD.
+- Multi-route App Router portfolio (`/`, `/about`, `/resume`, and 4 SSG flagship case study routes under `/projects/[slug]`: `/projects/kctracker`, `/projects/geofence-vision`, `/projects/chronocare-ai`, `/projects/agrichain`), sharing `Navbar`, `Footer`, centralized configuration (`config/site.ts`, `config/seo.ts`, `config/releases.ts`), and content data (`app/data.ts`), plus `ProfilePage`/`AboutPage`/`Person`, `BreadcrumbList`, and `SoftwareApplication`/`SoftwareSourceCode` JSON-LD.
 - Unified profile, contact, and metadata baseline:
   - Contact email (`sejeeswaran@gmail.com`) and shared `profileData` synchronized across `/`, `/about`, `/resume`, `Contact.tsx`, `Footer.tsx`, and JSON-LD.
   - SEO `<title>`, `openGraph.title`, `twitter.title`, JSON-LD `jobTitle`, and `public/og-portfolio.png` use `Sejeeswaran K | AI & Software Development Engineer` (`jobTitle: "AI & Software Development Engineer"`). Indexable subpages (`/about`, `/resume`, and `/projects/[slug]`) set `title: { absolute: ... }` (`34`–`52` chars) and grounded `128`–`148` char meta descriptions synchronized with `openGraph` and `twitter` metadata.
   - Hero `<h1>` uses `Sejeeswaran K | AI & Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards render `10+` Projects Built (`app/components/Hero.tsx`) and `46` Technologies (derived from `app/data.ts`) alongside `7.82` CGPA and live GitHub Contributions.
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
+
+## Recent Changes (2026-12-15 — Centralized `config/` Folder Refactor, `TASK-015`)
+
+- Created `config/site.ts` (`SITE_CONFIG`), `config/releases.ts` (`RELEASES`, `KCTRACKER_DOWNLOADS`), and `config/seo.ts` (`OG_IMAGE`, `SEO_DEFAULTS`, `SEO_ROUTES`, metadata builders, and JSON-LD builders) while keeping the root `app/` layout intact (`ADR-007`).
+- Rewired `app/data.ts`, `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/resume/page.tsx`, `app/projects/[slug]/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, and `Contact.tsx` to read from `@/config/*`.
+- Verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12` routes), and `verify_parity.py` confirming 100% parity across all `9` build artifacts (`robots.txt.body`, `sitemap.xml.body`, and all `7` HTML routes) for DOM, visible text, metadata, links, and JSON-LD.
 
 ## Recent Changes (2026-12-11 — Project Count Update to `10+`, `TASK-014`)
 

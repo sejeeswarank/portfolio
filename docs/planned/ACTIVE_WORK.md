@@ -7,6 +7,8 @@
 
 ## Completed Tasks
 
+- **TASK-DOC-021**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the centralized `config/` refactor (`TASK-015`, `ADR-007`) and baseline HTML/SEO/link parity verification — **VERIFIED** (2026-12-15).
+- **TASK-015**: Created `config/site.ts`, `config/releases.ts`, and `config/seo.ts` while retaining root `app/` (`ADR-007`), rewired `app/data.ts`, all App Router pages, `sitemap.ts`, `robots.ts`, `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, and `Contact.tsx` via `@/config/*`, and verified `tsc --noEmit`, `pnpm lint`, `eslint config`, `pnpm build`, and 100% baseline parity across all `9` build artifacts — **VERIFIED** (2026-12-15).
 - **TASK-DOC-020**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the `8` to `10+` project count update (`TASK-014`), commit `88e5724`, and live `https://sejeeswarank.me` verification — **VERIFIED** (2026-12-11).
 - **TASK-014**: Updated portfolio project count from `8` to `10+` in `app/components/Hero.tsx` (`Projects Built`), regenerated `public/og-portfolio.png` (`10+ Projects | 46 Technologies | B.E. CSE Class of 2027 (7.82 CGPA)`), and updated `app/about/page.tsx` CTA copy to `Browse Featured Projects`; verified `pnpm lint`, `tsc --noEmit`, `pnpm build`, `.next/server/app/*.html`, `public/og-portfolio.png`, commit `88e5724`, and live `https://sejeeswarank.me` HTML/OG image — **VERIFIED** (2026-12-11).
 - **TASK-DOC-019**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the Brave Search & Googlebot crawlability audit (`TASK-013`) and verification log — **VERIFIED** (2026-12-10).

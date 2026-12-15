@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { buildPageMetadata, buildResumeJsonLd } from '@/config/seo'
+import { SITE_CONFIG } from '@/config/site'
 import {
   certifications,
   getCaseStudyProjects,
@@ -11,82 +13,9 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import Icon from '../components/Icons'
 
-const resumeTitle = 'Sejeeswaran K Resume | AI & Software Development Engineer'
-const resumeDescription =
-  'View the HTML resume and PDF for Sejeeswaran K, AI & Software Development Engineer and final-year B.E. CSE (Blockchain Technology, 2027) student.'
+export const metadata: Metadata = buildPageMetadata('resume')
 
-export const metadata: Metadata = {
-  title: {
-    absolute: resumeTitle,
-  },
-  description: resumeDescription,
-  alternates: {
-    canonical: '/resume',
-  },
-  openGraph: {
-    title: resumeTitle,
-    description: resumeDescription,
-    url: 'https://sejeeswarank.me/resume',
-    siteName: 'Sejeeswaran K Portfolio',
-    type: 'profile',
-    firstName: 'Sejeeswaran',
-    lastName: 'K',
-    username: 'sejeeswarank',
-    images: [
-      {
-        url: '/og-portfolio.png',
-        width: 1200,
-        height: 630,
-        alt: resumeTitle,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: resumeTitle,
-    description: resumeDescription,
-    images: ['/og-portfolio.png'],
-  },
-}
-
-const resumeJsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Portfolio',
-        item: profileData.siteUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Resume',
-        item: `${profileData.siteUrl}/resume`,
-      },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    url: `${profileData.siteUrl}/resume`,
-    mainEntity: {
-      '@type': 'Person',
-      name: profileData.name,
-      alternateName: profileData.handle,
-      url: profileData.siteUrl,
-      jobTitle: profileData.seoJobTitle,
-      email: profileData.email,
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: profileData.education[0].institution,
-      },
-      sameAs: [profileData.githubUrl, profileData.linkedinUrl],
-    },
-  },
-]
+const resumeJsonLd = buildResumeJsonLd(profileData.education[0].institution)
 
 export default function ResumePage() {
   const flagshipProjects = getCaseStudyProjects()
@@ -138,7 +67,7 @@ export default function ResumePage() {
                   {profileData.name}
                 </h1>
                 <span className="text-xs font-semibold tracking-widest uppercase text-[#1B4FD8]">
-                  Class of 2027 · {profileData.location}
+                  Class of {SITE_CONFIG.graduationYear} · {profileData.location}
                 </span>
               </div>
               <p className="text-sm md:text-base font-medium text-[#4A4A4A] mb-4">
@@ -152,13 +81,13 @@ export default function ResumePage() {
                   {profileData.phone}
                 </a>
                 <Link href="/" className="hover:text-[#1B4FD8] transition-colors">
-                  sejeeswarank.me
+                  {SITE_CONFIG.domain}
                 </Link>
                 <a href={profileData.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#1B4FD8] transition-colors">
-                  github.com/sejeeswarank
+                  github.com/{SITE_CONFIG.handle}
                 </a>
                 <a href={profileData.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#1B4FD8] transition-colors">
-                  linkedin.com/in/sejeeswarank
+                  linkedin.com/in/{SITE_CONFIG.handle}
                 </a>
               </div>
             </header>

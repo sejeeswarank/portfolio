@@ -29,3 +29,8 @@ Mandatory entry point for loading persistent project context.
 - [Bing Discoverability Investigation](docs/testing/2026-12-10-bing-discoverability-investigation.md) — Bingbot HTTP/DNS, redirect, `robots.txt`, and IndexNow diagnostic report
 - [Googlebot & Brave Crawlability Audit](docs/testing/2026-12-10-googlebot-brave-crawlability-audit.md) — Googlebot Desktop/Mobile access, headers, redirects, SSR HTML, and anchor verification
 - [Decisions Index](docs/decisions/INDEX.md) — Architecture decision records
+
+## Design Specs & Plans
+
+- [Centralized Config Design Spec](docs/superpowers/specs/2026-12-15-centralized-config-design.md) — Approved specification for `config/` (`site.ts`, `seo.ts`, `releases.ts`)
+- [Centralized Config Implementation Plan](docs/superpowers/plans/2026-12-15-centralized-config.md) — Task checklist and verification plan

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { buildAboutJsonLd, buildPageMetadata } from '@/config/seo'
+import { SITE_CONFIG } from '@/config/site'
 import {
   certifications,
   getCaseStudyProjects,
@@ -14,83 +16,9 @@ const uniqueSkillCount = new Set(
   skillCategories.flatMap(category => category.skills.map(skill => skill.name))
 ).size
 
-const aboutTitle = 'About Sejeeswaran K | AI & Software Development Engineer'
-const aboutDescription =
-  'About Sejeeswaran K, final-year B.E. CSE (Blockchain Technology, 2027) student and AI & Software Development Engineer building AI and cloud systems.'
+export const metadata: Metadata = buildPageMetadata('about')
 
-export const metadata: Metadata = {
-  title: {
-    absolute: aboutTitle,
-  },
-  description: aboutDescription,
-  alternates: {
-    canonical: '/about',
-  },
-  openGraph: {
-    title: aboutTitle,
-    description: aboutDescription,
-    url: 'https://sejeeswarank.me/about',
-    siteName: 'Sejeeswaran K Portfolio',
-    type: 'profile',
-    firstName: 'Sejeeswaran',
-    lastName: 'K',
-    username: 'sejeeswarank',
-    images: [
-      {
-        url: '/og-portfolio.png',
-        width: 1200,
-        height: 630,
-        alt: aboutTitle,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: aboutTitle,
-    description: aboutDescription,
-    images: ['/og-portfolio.png'],
-  },
-}
-
-const aboutJsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Portfolio',
-        item: profileData.siteUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'About',
-        item: `${profileData.siteUrl}/about`,
-      },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    url: `${profileData.siteUrl}/about`,
-    mainEntity: {
-      '@type': 'Person',
-      name: profileData.name,
-      alternateName: profileData.handle,
-      url: profileData.siteUrl,
-      image: `${profileData.siteUrl}/og-portfolio.png`,
-      jobTitle: profileData.seoJobTitle,
-      email: profileData.email,
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: profileData.education[0].institution,
-      },
-      sameAs: [profileData.githubUrl, profileData.linkedinUrl],
-    },
-  },
-]
+const aboutJsonLd = buildAboutJsonLd(profileData.education[0].institution)
 
 export default function AboutPage() {
   const flagshipProjects = getCaseStudyProjects()
@@ -124,7 +52,7 @@ export default function AboutPage() {
               About {profileData.name}
             </h1>
             <p className="text-base md:text-lg font-medium text-[#4A4A4A] mb-5">
-              {profileData.seoJobTitle} · Final-Year B.E. CSE (Blockchain Technology, 2027)
+              {profileData.seoJobTitle} · Final-Year B.E. CSE (Blockchain Technology, {SITE_CONFIG.graduationYear})
             </p>
             <p className="text-sm md:text-base text-[#4A4A4A] leading-relaxed mb-6">
               {profileData.summary} Across {uniqueSkillCount} technologies spanning Python, TypeScript, Next.js,

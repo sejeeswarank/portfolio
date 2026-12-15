@@ -1,14 +1,14 @@
 import Link from 'next/link'
-import { profileData } from '../data'
+import { SITE_CONFIG } from '@/config/site'
 import Icon from './Icons'
 import AnimatedSection from './AnimatedSection'
 
 export default function Contact() {
   const links = [
-    { iconName: 'mail', label: 'EMAIL', value: profileData.email, href: `mailto:${profileData.email}` },
-    { iconName: 'phone', label: 'PHONE', value: profileData.phone, href: `tel:${profileData.phone.replace(/\s+/g, '')}` },
-    { iconName: 'linkedin', label: 'LINKEDIN', value: 'in/sejeeswarank', href: profileData.linkedinUrl },
-    { iconName: 'github', label: 'GITHUB', value: 'github.com/sejeeswarank', href: profileData.githubUrl },
+    { iconName: 'mail', label: 'EMAIL', value: SITE_CONFIG.email, href: `mailto:${SITE_CONFIG.email}` },
+    { iconName: 'phone', label: 'PHONE', value: SITE_CONFIG.phone, href: `tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}` },
+    { iconName: 'linkedin', label: 'LINKEDIN', value: `in/${SITE_CONFIG.handle}`, href: SITE_CONFIG.linkedinUrl },
+    { iconName: 'github', label: 'GITHUB', value: `github.com/${SITE_CONFIG.handle}`, href: SITE_CONFIG.githubUrl },
   ]
   return (
     <section id="contact" className="py-12 md:py-16 px-5 md:px-10 bg-[#1A1A1A] text-white">
@@ -17,7 +17,7 @@ export default function Contact() {
           <div className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-3">Get In Touch</div>
           <h2 className="font-serif text-3xl md:text-5xl tracking-tight text-white mb-4">Connect for SDE &amp; AI Roles</h2>
           <p className="text-sm md:text-base text-white/50 max-w-lg mx-auto leading-relaxed mb-4">
-            I&apos;m a final-year B.E. CSE (Blockchain Technology, Class of 2027) student open to {profileData.seoJobTitle} internships and 2027 full-time roles. Feel free to reach out, I&apos;d love to chat!
+            I&apos;m a final-year B.E. CSE (Blockchain Technology, Class of {SITE_CONFIG.graduationYear}) student open to {SITE_CONFIG.seoJobTitle} internships and {SITE_CONFIG.graduationYear} full-time roles. Feel free to reach out, I&apos;d love to chat!
           </p>
           <div className="flex items-center justify-center gap-5 text-xs md:text-sm font-medium text-white/70 mb-10 md:mb-12">
             <Link href="/about" className="hover:text-white underline underline-offset-4 transition-colors">

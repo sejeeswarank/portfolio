@@ -1,5 +1,13 @@
 # Verification Log
 
+## 2026-12-15 — Centralized Config Folder (`config/`, `TASK-015`)
+
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code `0`).
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code `0`, `✔ No ESLint warnings or errors`).
+- **`pnpm exec eslint config --max-warnings 0`**: **PASSED** (exit code `0`).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code `0`, `12` static/SSG routes compiled; `/` `10.1 kB`, First Load JS `108 kB`; `/about`, `/resume`, and 4 `/projects/[slug]` routes `2.03 kB`, First Load JS `100 kB`).
+- **Baseline Parity Verification (`verify_parity.py` across `.next/server/app/` vs pre-change baseline)**: **PASSED** — `robots.txt.body` (`69` bytes) and `sitemap.xml.body` (`1,257` bytes) byte-identical; all `7` HTML routes (`index.html`, `about.html`, `resume.html`, `projects/agrichain.html`, `projects/kctracker.html`, `projects/chronocare-ai.html`, `projects/geofence-vision.html`) confirmed 100% identical `<title>`, `<meta>` tags (`20`–`24` per route), `<link>` canonical/icons, `<a href>` anchors (`26`–`50` per route), `<img>` attributes, headings (`13`–`26` per route), visible text, DOM structure, and JSON-LD objects.
+
 ## 2026-12-11 — Project Count Update (`8` to `10+`, `TASK-014`, Commit `88e5724`)
 
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code `0`, `✔ No ESLint warnings or errors`).

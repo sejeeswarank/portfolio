@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15
+
+- **Added & Refactored (Centralized `config/` Folder — `TASK-015`, `ADR-007`)**: Added `config/site.ts` (`SITE_CONFIG`), `config/releases.ts` (`RELEASES`, `KCTRACKER_DOWNLOADS`), and `config/seo.ts` (`OG_IMAGE`, `SEO_DEFAULTS`, `SEO_ROUTES`, metadata & JSON-LD builders), and rewired `app/data.ts`, `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/resume/page.tsx`, `app/projects/[slug]/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, and `Contact.tsx` via `@/config/*`; verified with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build`, and 100% baseline DOM/text/metadata/JSON-LD/link parity across all `9` build artifacts.
+
 ## 2026-12-11
 
 - **Changed & Verified (Project Count Update — `TASK-014`, Commit `88e5724`)**: Updated Hero `Projects Built` stat from `8` to `10+` (`app/components/Hero.tsx`), regenerated `public/og-portfolio.png` (`10+ Projects  |  46 Technologies  |  B.E. CSE Class of 2027 (7.82 CGPA)`), and updated the `/about` projects button text from `Browse All 8 Projects` to `Browse Featured Projects` (`app/about/page.tsx`); verified with `pnpm lint`, `tsc --noEmit`, `pnpm build`, compiled HTML inspection, and live `https://sejeeswarank.me` checks across all `7` routes.
