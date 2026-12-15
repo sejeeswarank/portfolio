@@ -89,7 +89,7 @@ export default function ProjectCaseStudyPage({ params }: Props) {
                 ) : (
                   <Image
                     src={project.logo}
-                    alt={`${project.name} — ${project.tagline} logo`}
+                    alt={`${project.name} | ${project.tagline} logo`}
                     width={64}
                     height={64}
                     className="object-contain rounded-2xl shrink-0"
