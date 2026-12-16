@@ -20,14 +20,14 @@ export const RELEASES = {
       platform: 'windows' as const,
       label: 'Win',
       title: 'Download for Windows (.exe)',
-      url: `https://github.com/sejeeswarank/KCTracker/releases/download/v${KCTRACKER_WINDOWS_VERSION}/KCTracker.Setup.exe`,
+      url: 'https://kctracker.app/downloads/KCTracker.Setup.exe',
     },
     android: {
       version: KCTRACKER_ANDROID_VERSION,
       platform: 'android' as const,
       label: 'APK',
       title: 'Download for Android (.apk)',
-      url: `https://github.com/sejeeswarank/KCTracker-Andriod/releases/download/v${KCTRACKER_ANDROID_VERSION}/KC.Tracker.apk`,
+      url: 'https://kctracker.app/downloads/KC.Tracker.apk',
     },
   },
   geofence: {

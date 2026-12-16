@@ -3,10 +3,12 @@
 ## Upcoming / Blocked Tasks
 
 - **TASK-007**: SEO Phase 5 (Google Search Console, Bing Webmaster Tools, Core Web Vitals & live analytics review after deploy) — **PROPOSED**.
+- **TASK-016**: Update KCTracker Windows (`.exe`) and Android (`.apk`) download links in `config/releases.ts` to `https://kctracker.app/downloads/KCTracker.Setup.exe` and `https://kctracker.app/downloads/KC.Tracker.apk` — **IMPLEMENTED** (local `tsc --noEmit`, `pnpm lint`, `eslint config`, `pnpm build`, and `.next/server/app/**/*.html` link/JSON-LD verification passed 2026-12-16; awaiting `KCTracker-Web` deployment confirming live `200 OK` on both hosted installers before committing/pushing `portfolio`).
 - **TASK-008**: Fix Bing Webmaster Tools title (`34`–`52` chars) & meta description (`128`–`152` chars) metadata across `/`, `/about`, `/resume`, and `/projects/[slug]` (`kctracker`, `geofence-vision`, `chronocare-ai`, `agrichain`) — **IMPLEMENTED** (local build and live production HTML verified 2026-12-10; Bing Webmaster Tools re-inspection pending in BWT under `TASK-007`).
 
 ## Completed Tasks
 
+- **TASK-DOC-022**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`, sections `1–10`: Project Overview & Vision, Architecture, Development & Build Setup, Implemented Features, Work Tracking & Roadmap, Error & Solution Log, Test Strategy & Verification, Architecture Decision Records, Changelog, Documentation Task Record) covering KCTracker direct hosted download links (`TASK-016`) — **VERIFIED** (2026-12-16).
 - **TASK-DOC-021**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the centralized `config/` refactor (`TASK-015`, `ADR-007`) and baseline HTML/SEO/link parity verification — **VERIFIED** (2026-12-15).
 - **TASK-015**: Created `config/site.ts`, `config/releases.ts`, and `config/seo.ts` while retaining root `app/` (`ADR-007`), rewired `app/data.ts`, all App Router pages, `sitemap.ts`, `robots.ts`, `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, and `Contact.tsx` via `@/config/*`, and verified `tsc --noEmit`, `pnpm lint`, `eslint config`, `pnpm build`, and 100% baseline parity across all `9` build artifacts — **VERIFIED** (2026-12-15).
 - **TASK-DOC-020**: Regenerated consolidated `Portfolio Report.docx` (`E:\Resume\portfolio\Portfolio Report.docx`) covering the `8` to `10+` project count update (`TASK-014`), commit `88e5724`, and live `https://sejeeswarank.me` verification — **VERIFIED** (2026-12-11).

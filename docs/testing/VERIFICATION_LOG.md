@@ -1,5 +1,14 @@
 # Verification Log
 
+## 2026-12-16 — KCTracker Direct Hosted Download Links (`TASK-016`)
+
+- **`pnpm exec tsc --noEmit`**: **PASSED** (exit code `0`).
+- **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code `0`, `✔ No ESLint warnings or errors`).
+- **`pnpm exec eslint config --max-warnings 0`**: **PASSED** (exit code `0`).
+- **`pnpm build` (`next build`)**: **PASSED** (exit code `0`, `12/12` static/SSG routes compiled; `/` `9.9 kB`, First Load JS `108 kB`; `/projects/[slug]` `2.03 kB`, First Load JS `100 kB`).
+- **Compiled HTML & JSON-LD Link Verification (`verify_links.py` across all `8` `.next/server/app/**/*.html` files)**: **PASSED** — verified `a[href]` links for `https://kctracker.app/downloads/KCTracker.Setup.exe` (`1`) and `https://kctracker.app/downloads/KC.Tracker.apk` (`1`) in both `.next/server/app/index.html` and `.next/server/app/projects/kctracker.html`, confirmed `/projects/kctracker` `SoftwareApplication` JSON-LD `downloadUrl` equals `https://kctracker.app/downloads/KCTracker.Setup.exe`, and confirmed `0` remaining `releases/download` or `KCTracker-Andriod` URLs across all `8` built HTML files.
+- **External Live Endpoint / Production Deploy Status**: **NOT RUN** — live HTTP verification of `https://kctracker.app/downloads/*` and production deployment of `portfolio` depend on deploying `KCTracker-Web` first.
+
 ## 2026-12-15 — Centralized Config Folder (`config/`, `TASK-015`)
 
 - **`pnpm exec tsc --noEmit`**: **PASSED** (exit code `0`).

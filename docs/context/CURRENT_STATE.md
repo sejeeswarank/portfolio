@@ -1,6 +1,6 @@
 # Current State
 
-**Last Updated**: 2026-12-15
+**Last Updated**: 2026-12-16
 
 ## What Exists and Works
 
@@ -11,6 +11,11 @@
   - Hero `<h1>` uses `Sejeeswaran K | AI & Software Development Engineer`; Hero bio reads `"Final-year B.E. CSE (Blockchain Technology) student at Sathyabama Institute of Science and Technology (Class of 2027). I build real world systems combining AI/ML, Blockchain, and Cloud Security."`; Hero stat cards render `10+` Projects Built (`app/components/Hero.tsx`) and `46` Technologies (derived from `app/data.ts`) alongside `7.82` CGPA and live GitHub Contributions.
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
+
+## Recent Changes (2026-12-16 — KCTracker Direct Hosted Installer Download URLs, `TASK-016`)
+
+- Updated `RELEASES.kctracker.windows.url` (`https://kctracker.app/downloads/KCTracker.Setup.exe`) and `RELEASES.kctracker.android.url` (`https://kctracker.app/downloads/KC.Tracker.apk`) in `config/releases.ts`, propagating automatically via `KCTRACKER_DOWNLOADS` and `RELEASES` to `app/data.ts`, `Projects.tsx`, `/projects/kctracker`, and `SoftwareApplication` JSON-LD `downloadUrl` (`config/seo.ts`).
+- Verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `releases/download` or `KCTracker-Andriod` strings). Local change is uncommitted pending `KCTracker-Web` deploy confirmation (`200 OK` on both hosted installers) before pushing to `origin/main`.
 
 ## Recent Changes (2026-12-15 — Centralized `config/` Folder Refactor, `TASK-015`)
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- **Changed (KCTracker Direct Hosted Installer Links — `TASK-016`)**: Updated `RELEASES.kctracker.windows.url` (`https://kctracker.app/downloads/KCTracker.Setup.exe`) and `RELEASES.kctracker.android.url` (`https://kctracker.app/downloads/KC.Tracker.apk`) in `config/releases.ts` (replacing GitHub Releases URLs while preserving `v2.0.0` / `v1.0.0` version strings and `KCTRACKER_DOWNLOADS` propagation across `/`, `/projects/kctracker`, and `SoftwareApplication` JSON-LD `downloadUrl`); verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `releases/download` references). Pending `KCTracker-Web` live deploy confirmation before pushing to `origin/main`.
+
 ## 2026-12-15
 
 - **Added & Refactored (Centralized `config/` Folder — `TASK-015`, `ADR-007`)**: Added `config/site.ts` (`SITE_CONFIG`), `config/releases.ts` (`RELEASES`, `KCTRACKER_DOWNLOADS`), and `config/seo.ts` (`OG_IMAGE`, `SEO_DEFAULTS`, `SEO_ROUTES`, metadata & JSON-LD builders), and rewired `app/data.ts`, `app/layout.tsx`, `app/page.tsx`, `app/about/page.tsx`, `app/resume/page.tsx`, `app/projects/[slug]/page.tsx`, `app/sitemap.ts`, `app/robots.ts`, `Navbar.tsx`, `Footer.tsx`, `Hero.tsx`, and `Contact.tsx` via `@/config/*`; verified with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build`, and 100% baseline DOM/text/metadata/JSON-LD/link parity across all `9` build artifacts.

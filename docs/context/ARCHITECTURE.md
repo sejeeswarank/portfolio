@@ -3,7 +3,7 @@
 ## Directory Structure
 
 - `config/site.ts` — Centralized site configuration (`SITE_CONFIG`: domain, canonical URL, identity, contact details, institution/CGPA/graduation constants, GitHub handle, `navLinks`, `ctaLink`, `footerLinks`, `footerQuote`, and `knowsAbout`).
-- `config/releases.ts` — Centralized release artifacts (`RELEASES`, `KCTRACKER_DOWNLOADS`) covering KCTracker Windows (`v2.0.0` `.exe`) and Android (`v1.0.0` `.apk`) builds, `SoftwareApplication` schema attributes, and GeoFence Vision (`v3.0.0`).
+- `config/releases.ts` — Centralized release artifacts (`RELEASES`, `KCTRACKER_DOWNLOADS`) covering KCTracker Windows (`v2.0.0` `.exe`, `https://kctracker.app/downloads/KCTracker.Setup.exe`) and Android (`v1.0.0` `.apk`, `https://kctracker.app/downloads/KC.Tracker.apk`) builds, `SoftwareApplication` schema attributes, and GeoFence Vision (`v3.0.0`).
 - `config/seo.ts` — Centralized SEO constants (`OG_IMAGE`, `SEO_DEFAULTS`, `SEO_ROUTES` across `/`, `/about`, `/resume`, and 4 `/projects/[slug]` routes), Next.js `Metadata` builders (`buildRootMetadata`, `buildPageMetadata`, `buildProjectMetadata`), and JSON-LD builders (`buildProfileJsonLd`, `buildAboutJsonLd`, `buildResumeJsonLd`, `buildProjectJsonLd`).
 - `app/layout.tsx` — Root layout, Google Fonts (`DM_Sans`, `DM_Serif_Display`), metadata built via `buildRootMetadata()`, and `@vercel/analytics/next` (`<Analytics />`).
 - `app/page.tsx` — Main page assembling section components, shared `Footer`, and `ProfilePage`/`Person` JSON-LD built via `buildProfileJsonLd()`.
