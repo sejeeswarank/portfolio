@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { projects } from '../data'
 import Icon from './Icons'
+import DownloadAction from './DownloadAction'
 import AnimatedSection from './AnimatedSection'
 
 function ProjectLogo({ logo, name, tagline, size, logoBg }: Readonly<{ logo: string; name: string; tagline: string; size: number; logoBg?: string }>) {
@@ -55,7 +56,7 @@ export default function Projects() {
                 <span key={t} className="bg-[#EEF2FF] text-[#1B4FD8] text-xs md:text-sm font-medium px-3 md:px-4 py-1.5 md:py-2 rounded-full">{t}</span>
               ))}
             </div>
-            <div className="flex gap-3 md:gap-4 flex-wrap">
+            <div className="flex gap-3 md:gap-4 flex-wrap items-center">
               {featured.liveUrl && (
                 <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${featured.name} live demo`} className="bg-[#1B4FD8] text-white text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:bg-[#1440B8] transition-colors flex items-center gap-2">
                   <Icon name="externalLink" size={14} /> Live Demo
@@ -63,17 +64,7 @@ export default function Projects() {
               )}
               
               {featured.downloads?.map(d => (
-                <a
-                  key={d.platform}
-                  href={d.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={d.title}
-                  aria-label={`${featured.name} ${d.title}`}
-                  className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2"
-                >
-                  <Icon name={d.platform} size={15} /> {d.label}
-                </a>
+                <DownloadAction key={d.platform} projectName={featured.name} download={d} variant="featured" />
               ))}
               <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${featured.name} GitHub repository`} className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 md:px-6 py-2.5 md:py-3 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2">
                 <Icon name="github" size={15} /> GitHub
@@ -120,27 +111,16 @@ export default function Projects() {
           {rest.map((p, i) => (
             <AnimatedSection key={p.id} id={p.id} delay={i * 80 + 150} className="project-card group bg-[#FAF8F5] border border-[#E8E4DE] rounded-3xl p-6 md:p-7 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/5 hover:border-transparent transition-all duration-300 relative overflow-hidden flex flex-col">
               <div className="hover-bar absolute top-0 left-0 right-0 h-0.5 bg-[#1B4FD8]" />
-              <div className="flex items-start justify-between mb-4">
+              <div className="flex items-start justify-between gap-3 mb-4">
                 <ProjectLogo logo={p.logo} name={p.name} tagline={p.tagline} size={50} logoBg={p.logoBg} />
-                <div className="flex gap-2">
+                <div className="flex flex-wrap items-center justify-end gap-2">
                   {p.liveUrl && (
                     <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" title="Live Demo" aria-label={`${p.name} live demo`} className="w-10 h-10 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200">
                       <Icon name="externalLink" size={16} />
                     </a>
                   )}
                   {p.downloads?.map(d => (
-                    <a
-                      key={d.platform}
-                      href={d.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={d.title}
-                      aria-label={`${p.name} ${d.title}`}
-                      className="h-10 px-2.5 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center gap-1.5 text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200"
-                    >
-                      <Icon name={d.platform} size={15} />
-                      <span className="text-[11px] font-semibold tracking-wide">{d.label}</span>
-                    </a>
+                    <DownloadAction key={d.platform} projectName={p.name} download={d} variant="card" />
                   ))}
                   <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" title="GitHub Repository" aria-label={`${p.name} GitHub repository`} className="w-10 h-10 border border-[#E8E4DE] bg-white rounded-xl flex items-center justify-center text-[#888] hover:border-[#1B4FD8] hover:text-[#1B4FD8] transition-all duration-200">
                     <Icon name="github" size={17} />

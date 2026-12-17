@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- **Changed & Verified (KCTracker Microsoft Store Badge — `TASK-017`)**: Replaced the KCTracker `.exe` (`Win`) download icon/button with the Microsoft Store badge (`https://get.microsoft.com/images/en-us%20dark.svg` -> `https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full`) in `config/releases.ts`, extracted shared `app/components/DownloadAction.tsx` for `app/components/Projects.tsx` and `app/projects/[slug]/page.tsx`, removed the unused `windows` SVG icon from `app/components/Icons.tsx`, and updated KCTracker case study copy in `app/data.ts` while retaining the Android `.apk` link (`https://kctracker.app/downloads/KC.Tracker.apk`). Verified with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection.
+
 ## 2026-12-16
 
 - **Changed (KCTracker Direct Hosted Installer Links — `TASK-016`)**: Updated `RELEASES.kctracker.windows.url` (`https://kctracker.app/downloads/KCTracker.Setup.exe`) and `RELEASES.kctracker.android.url` (`https://kctracker.app/downloads/KC.Tracker.apk`) in `config/releases.ts` (replacing GitHub Releases URLs while preserving `v2.0.0` / `v1.0.0` version strings and `KCTRACKER_DOWNLOADS` propagation across `/`, `/projects/kctracker`, and `SoftwareApplication` JSON-LD `downloadUrl`); verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `releases/download` references). Pending `KCTracker-Web` live deploy confirmation before pushing to `origin/main`.

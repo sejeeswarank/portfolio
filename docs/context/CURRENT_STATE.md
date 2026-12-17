@@ -1,6 +1,6 @@
 # Current State
 
-**Last Updated**: 2026-12-16
+**Last Updated**: 2026-12-17
 
 ## What Exists and Works
 
@@ -12,10 +12,16 @@
 - Bidirectional internal linking across `Navbar.tsx` (`Projects`, `Skills`, `About`, `Resume`, `Contact`), `Footer.tsx` (`About`, `Resume`, `Certifications`, `GitHub`, `LinkedIn`), `Contact.tsx`, `/about`, `/resume` (with `/Sejeeswarank_Resume.pdf` download), and `/projects/[slug]`, all indexed in `app/sitemap.ts` (`7` URLs) and `app/robots.ts`.
 - Non-interactive ESLint tooling configured via `.eslintrc.json` (`next/core-web-vitals`), `eslint@8.57.0`, `eslint-config-next@14.2.0`, and `"lint": "next lint --dir app --max-warnings 0"` in `package.json`.
 
+## Recent Changes (2026-12-17 — KCTracker Microsoft Store Badge Replacement, `TASK-017`)
+
+- Replaced the KCTracker `.exe` (`Win`) icon/button with the official Microsoft Store badge (`https://get.microsoft.com/images/en-us%20dark.svg`) linking to `https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full` in `config/releases.ts` (`badgeSrc`), propagating via shared `app/components/DownloadAction.tsx` into `app/components/Projects.tsx` (placed in the former `Win` slot alongside `APK` and `GitHub`), `app/projects/[slug]/page.tsx`, and `SoftwareApplication` JSON-LD `downloadUrl` (`config/seo.ts`).
+- Removed the unused `windows` SVG icon from `app/components/Icons.tsx` and updated KCTracker case study copy in `app/data.ts` (`overview`, `verification`, `limitations`) from `.exe` (`KCTracker.Setup.exe`) to Microsoft Store distribution (`Store ID 9nlqtds6dqgm`, Windows 10 version 19041.0 or higher, `~152.2 MB`) while preserving the Android APK link (`https://kctracker.app/downloads/KC.Tracker.apk`).
+- Verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `.exe`, `KCTracker.Setup.exe`, or `Download for Windows` strings). Local changes are uncommitted alongside pre-existing modified `public/Sejeeswarank_Resume.pdf`.
+
 ## Recent Changes (2026-12-16 — KCTracker Direct Hosted Installer Download URLs, `TASK-016`)
 
-- Updated `RELEASES.kctracker.windows.url` (`https://kctracker.app/downloads/KCTracker.Setup.exe`) and `RELEASES.kctracker.android.url` (`https://kctracker.app/downloads/KC.Tracker.apk`) in `config/releases.ts`, propagating automatically via `KCTRACKER_DOWNLOADS` and `RELEASES` to `app/data.ts`, `Projects.tsx`, `/projects/kctracker`, and `SoftwareApplication` JSON-LD `downloadUrl` (`config/seo.ts`).
-- Verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `releases/download` or `KCTracker-Andriod` strings). Local change is uncommitted pending `KCTracker-Web` deploy confirmation (`200 OK` on both hosted installers) before pushing to `origin/main`.
+- Updated `RELEASES.kctracker.windows.url` (`https://kctracker.app/downloads/KCTracker.Setup.exe`) and `RELEASES.kctracker.android.url` (`https://kctracker.app/downloads/KC.Tracker.apk`) in `config/releases.ts` (committed in `fce1f94`; Windows `.exe` link subsequently replaced by the Microsoft Store listing in `TASK-017`).
+- Verified locally with `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm exec eslint config --max-warnings 0`, `pnpm build` (`12/12` routes), and `.next/server/app/**/*.html` HTML/JSON-LD inspection (`0` remaining `releases/download` or `KCTracker-Andriod` strings).
 
 ## Recent Changes (2026-12-15 — Centralized `config/` Folder Refactor, `TASK-015`)
 

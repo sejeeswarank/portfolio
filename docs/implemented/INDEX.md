@@ -14,3 +14,4 @@
 - [2026-12-11 — Project Count Update (`8` to `10+`, `TASK-014`)](2026-12-11-project-count-10-plus.md)
 - [2026-12-15 — Centralized Config Folder (`config/`, `TASK-015`)](2026-12-15-centralized-config-folder.md)
 - [2026-12-16 — KCTracker Direct Hosted Installer Download URLs (`TASK-016`)](2026-12-16-kctracker-direct-hosted-downloads.md)
+- [2026-12-17 — KCTracker Microsoft Store Badge Replacement (`TASK-017`)](2026-12-17-kctracker-microsoft-store-badge.md)

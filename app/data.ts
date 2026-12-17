@@ -133,7 +133,7 @@ export const projects: Project[] = [
       role: 'Full-Stack & Product Engineer',
       repoName: 'sejeeswarank/KCTracker',
       overview:
-        `KCTracker (v${RELEASES.kctracker.windows.version}) is a self-hosted, offline personal and small-business banking ledger that converts raw PDF, CSV, and Excel bank statements into a searchable double-entry financial dashboard—shipping as a Windows desktop installer (.exe) and Android companion build (.apk).`,
+        `KCTracker (v${RELEASES.kctracker.windows.version}) is a self-hosted, offline personal and small-business banking ledger that converts raw PDF, CSV, and Excel bank statements into a searchable double-entry financial dashboard—available on the Microsoft Store for Windows and as an Android companion build (.apk).`,
       problem:
         'Indian bank statements vary widely in column headers, date formats, password protection, and noisy UPI/NEFT narrations, forcing individuals and small businesses to rely on manual spreadsheets or cloud finance apps that upload sensitive financial records.',
       architectureTitle: 'Offline Ingestion, Normalization & Encrypted Ledger Pipeline',
@@ -178,12 +178,12 @@ export const projects: Project[] = [
         '100% offline execution with zero external telemetry or cloud dependency.',
       ],
       verification: [
-        `Shipped Windows 10/11 64-bit installer release (v${RELEASES.kctracker.windows.version}, KCTracker.Setup.exe, ~60–65 MB) and Android APK release (v${RELEASES.kctracker.android.version}, KC.Tracker.apk).`,
+        `Published Windows 10/11 desktop release on the Microsoft Store (Store ID 9nlqtds6dqgm, ~152.2 MB) and Android APK release (v${RELEASES.kctracker.android.version}, KC.Tracker.apk).`,
         'Architecture, supported bank list (7 built-in parsers), security controls, and backup specification verified against the public repository documentation.',
       ],
       limitations: [
         `Built-in parser support in v${RELEASES.kctracker.windows.version} covers 7 documented Indian banks (HDFC, BOB, IOB, Indian Bank, KVB, Canara Bank, SBI); statements from unlisted banks require future parser additions.`,
-        'Desktop installer targets Windows 10/11 (64-bit) with ~60–65 MB disk footprint; mobile distribution is provided separately as an Android APK.',
+        'Windows desktop build is distributed via the Microsoft Store (Windows 10 version 19041.0 or higher, ~152.2 MB); mobile distribution is provided separately as an Android APK.',
       ],
       relatedSlugs: ['geofence-vision', 'chronocare-ai', 'agrichain'],
     },

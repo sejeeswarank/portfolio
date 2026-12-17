@@ -8,6 +8,7 @@ import { getCaseStudyProjects, getProjectByCaseStudySlug } from '../../data'
 import Navbar from '../../components/Navbar'
 import Footer from '../../components/Footer'
 import Icon from '../../components/Icons'
+import DownloadAction from '../../components/DownloadAction'
 
 type Props = Readonly<{
   params: { slug: string }
@@ -144,7 +145,7 @@ export default function ProjectCaseStudyPage({ params }: Props) {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -156,16 +157,7 @@ export default function ProjectCaseStudyPage({ params }: Props) {
                 </a>
               )}
               {project.downloads?.map(d => (
-                <a
-                  key={d.platform}
-                  href={d.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={d.title}
-                  className="border-2 border-[#E8E4DE] text-[#1A1A1A] text-sm font-semibold px-5 py-2.5 rounded-xl hover:border-[#1A1A1A] transition-colors flex items-center gap-2"
-                >
-                  <Icon name={d.platform} size={15} /> {d.title}
-                </a>
+                <DownloadAction key={d.platform} projectName={project.name} download={d} variant="detail" />
               ))}
               <a
                 href={project.githubUrl}

@@ -5,6 +5,7 @@ export type ReleaseDownloadItem = {
   label: string
   title: string
   url: string
+  badgeSrc?: string
 }
 
 const KCTRACKER_WINDOWS_VERSION = '2.0.0'
@@ -18,9 +19,10 @@ export const RELEASES = {
     windows: {
       version: KCTRACKER_WINDOWS_VERSION,
       platform: 'windows' as const,
-      label: 'Win',
-      title: 'Download for Windows (.exe)',
-      url: 'https://kctracker.app/downloads/KCTracker.Setup.exe',
+      label: 'Microsoft Store',
+      title: 'Get KC Tracker from Microsoft Store',
+      url: 'https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full',
+      badgeSrc: 'https://get.microsoft.com/images/en-us%20dark.svg',
     },
     android: {
       version: KCTRACKER_ANDROID_VERSION,
@@ -41,6 +43,7 @@ export const KCTRACKER_DOWNLOADS: ReleaseDownloadItem[] = [
     label: RELEASES.kctracker.windows.label,
     title: RELEASES.kctracker.windows.title,
     url: RELEASES.kctracker.windows.url,
+    badgeSrc: RELEASES.kctracker.windows.badgeSrc,
   },
   {
     platform: RELEASES.kctracker.android.platform,
