@@ -1,11 +1,29 @@
-import Image from 'next/image'
+import type { DetailedHTMLProps, HTMLAttributes } from 'react'
+import Script from 'next/script'
 import type { ProjectDownload } from '../data'
 import Icon from './Icons'
+
+const MS_STORE_BADGE_SCRIPT_URL = 'https://get.microsoft.com/badge/ms-store-badge.bundled.js'
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'ms-store-badge': DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
+        productid: string
+        'window-mode'?: 'full' | 'direct' | 'popup'
+        theme?: 'auto' | 'dark' | 'light'
+        size?: 'large' | 'medium' | 'small'
+        language?: string
+        animation?: 'on' | 'off'
+      }
+    }
+  }
+}
 
 type DownloadVariant = 'card' | 'featured' | 'detail'
 
 /**
- * Renders a project release action as either an official store badge image or a compact platform button.
+ * Renders a project release action as either the interactive Microsoft Store web component badge or a platform button.
  */
 export default function DownloadAction({
   projectName,
@@ -16,26 +34,25 @@ export default function DownloadAction({
   download: ProjectDownload
   variant: DownloadVariant
 }>) {
-  if (download.badgeSrc) {
-    const heightClass = variant === 'card' ? 'h-10 w-auto block' : 'h-11 w-auto block'
+  if (download.msStoreBadge) {
+    const badge = download.msStoreBadge
     return (
-      <a
-        href={download.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={download.title}
-        aria-label={`${projectName} — ${download.title}`}
-        className="inline-flex items-center shrink-0 rounded-lg overflow-hidden transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4FD8] focus-visible:ring-offset-2"
-      >
-        <Image
-          src={download.badgeSrc}
-          alt={download.title}
-          width={200}
-          height={72}
-          unoptimized
-          className={heightClass}
+      <>
+        <Script
+          id="ms-store-badge-script"
+          src={MS_STORE_BADGE_SCRIPT_URL}
+          type="module"
+          strategy="afterInteractive"
         />
-      </a>
+        <ms-store-badge
+          productid={badge.productId}
+          window-mode={badge.windowMode}
+          theme={badge.theme}
+          size={badge.size}
+          language={badge.language}
+          animation={badge.animation}
+        />
+      </>
     )
   }
 

@@ -5,8 +5,8 @@
 - **`pnpm exec tsc --noEmit`**: **PASSED** (exit code `0`).
 - **`pnpm lint` (`next lint --dir app --max-warnings 0`)**: **PASSED** (exit code `0`, `✔ No ESLint warnings or errors`).
 - **`pnpm exec eslint config --max-warnings 0`**: **PASSED** (exit code `0`).
-- **`pnpm build` (`next build`)**: **PASSED** (exit code `0`, `12/12` static/SSG routes compiled; `/` `9.81 kB`, First Load JS `108 kB`; `/projects/[slug]` `2.03 kB`, First Load JS `100 kB`).
-- **Compiled HTML & JSON-LD Inspection (`verify_kctracker_badge.py` across all `8` `.next/server/app/**/*.html` files)**: **PASSED** — confirmed `0` remaining `.exe`, `KCTracker.Setup.exe`, or `Download for Windows` references across all `8` built HTML files; verified Microsoft Store badge link (`https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full`) and SVG (`https://get.microsoft.com/images/en-us%20dark.svg`) rendered in place of the `Win` button before `https://kctracker.app/downloads/KC.Tracker.apk` on both `.next/server/app/index.html` (`h-10 w-auto`) and `.next/server/app/projects/kctracker.html` (`h-11 w-auto`), and confirmed `/projects/kctracker` `SoftwareApplication` JSON-LD `downloadUrl` equals `https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full`.
+- **`pnpm build` (`next build`)**: **PASSED** (exit code `0`, `12/12` static/SSG routes compiled; `/` `9.85 kB`, First Load JS `111 kB`; `/projects/[slug]` `2.04 kB`, First Load JS `103 kB`).
+- **Compiled HTML Inspection (`.next/server/app/index.html`, `.next/server/app/projects/kctracker.html`)**: **PASSED** — verified `<ms-store-badge productid="9nlqtds6dqgm" window-mode="full" theme="auto" size="large" language="en-us" animation="on"></ms-store-badge>` and `https://get.microsoft.com/badge/ms-store-badge.bundled.js` script preload render directly before `https://kctracker.app/downloads/KC.Tracker.apk` on both `/` and `/projects/kctracker`.
 
 ## 2026-12-16 — KCTracker Direct Hosted Download Links (`TASK-016`)
 

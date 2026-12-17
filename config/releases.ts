@@ -1,11 +1,20 @@
 export type ReleasePlatform = 'windows' | 'android'
 
+export type MsStoreBadgeConfig = {
+  productId: string
+  windowMode: 'full' | 'direct' | 'popup'
+  theme: 'auto' | 'dark' | 'light'
+  size: 'large' | 'medium' | 'small'
+  language: string
+  animation: 'on' | 'off'
+}
+
 export type ReleaseDownloadItem = {
   platform: ReleasePlatform
   label: string
   title: string
   url: string
-  badgeSrc?: string
+  msStoreBadge?: MsStoreBadgeConfig
 }
 
 const KCTRACKER_WINDOWS_VERSION = '2.0.0'
@@ -22,7 +31,14 @@ export const RELEASES = {
       label: 'Microsoft Store',
       title: 'Get KC Tracker from Microsoft Store',
       url: 'https://apps.microsoft.com/detail/9nlqtds6dqgm?referrer=appbadge&mode=full',
-      badgeSrc: 'https://get.microsoft.com/images/en-us%20dark.svg',
+      msStoreBadge: {
+        productId: '9nlqtds6dqgm',
+        windowMode: 'full' as const,
+        theme: 'auto' as const,
+        size: 'large' as const,
+        language: 'en-us',
+        animation: 'on' as const,
+      },
     },
     android: {
       version: KCTRACKER_ANDROID_VERSION,
@@ -43,7 +59,7 @@ export const KCTRACKER_DOWNLOADS: ReleaseDownloadItem[] = [
     label: RELEASES.kctracker.windows.label,
     title: RELEASES.kctracker.windows.title,
     url: RELEASES.kctracker.windows.url,
-    badgeSrc: RELEASES.kctracker.windows.badgeSrc,
+    msStoreBadge: RELEASES.kctracker.windows.msStoreBadge,
   },
   {
     platform: RELEASES.kctracker.android.platform,
